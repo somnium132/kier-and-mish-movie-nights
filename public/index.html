@@ -1690,8 +1690,12 @@
         body: JSON.stringify({ title })
       });
       if (res.ok) {
+        const data = await res.json();
+        watchedMovies = data.watched || [];
         playSnapHaptic();
-        loadWatchlist();
+        updateProgressRing();
+        renderWatched();
+        syncWatchlistSelects();
         showToast(`Removed "${title}" from history`);
       }
     }
@@ -1899,8 +1903,15 @@
         body: JSON.stringify({ title })
       });
       if (res.ok) {
+        const data = await res.json();
+        allMovies = data.movies || allMovies;
+        watchedMovies = data.watched || watchedMovies;
         playSnapHaptic();
-        loadWatchlist();
+        document.getElementById('movieCountPill').textContent = allMovies.length;
+        updateProgressRing();
+        renderMovies(allMovies);
+        renderWatched();
+        syncWatchlistSelects();
         document.getElementById('revMovie').value = title;
         showToast(`Marked "${title}" as watched`);
       }
