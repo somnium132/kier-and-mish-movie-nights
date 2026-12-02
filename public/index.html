@@ -133,14 +133,15 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: #FFD60A;
+      background: transparent;
       color: #1D1D1F;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.55);
+      box-shadow: var(--shadow-sm);
       transition: transform 140ms ease-out;
       cursor: pointer;
+      flex-shrink: 0;
     }
     .brand-logo:active { transform: scale(0.94); }
     .brand-text h2 { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.15; }
