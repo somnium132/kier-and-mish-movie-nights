@@ -480,10 +480,9 @@
     .hero-stage::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
-      border: 1px solid var(--border);
+      inset: 4px;
+      border-radius: 38px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
       pointer-events: none;
     }
     .hero-mascot {
@@ -1151,62 +1150,7 @@
           </div>
           <div class="hero-stage">
             <div class="hero-mascot" title="Boop Nailong!" onclick="playSnapHaptic()">
-              <svg viewBox="0 0 160 160" width="144" height="144" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="nailongBody" cx="42%" cy="32%" r="68%">
-                    <stop offset="0%" stop-color="#FFE873"/>
-                    <stop offset="68%" stop-color="#FFD43B"/>
-                    <stop offset="100%" stop-color="#F59F00"/>
-                  </radialGradient>
-                  <radialGradient id="nailongHead" cx="40%" cy="28%" r="70%">
-                    <stop offset="0%" stop-color="#FFEC8B"/>
-                    <stop offset="65%" stop-color="#FFD43B"/>
-                    <stop offset="100%" stop-color="#F59F00"/>
-                  </radialGradient>
-                  <linearGradient id="popcornCup" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#FF6B6B"/>
-                    <stop offset="50%" stop-color="#FA5252"/>
-                    <stop offset="100%" stop-color="#E03131"/>
-                  </linearGradient>
-                </defs>
-                <!-- Soft ground shadow -->
-                <ellipse cx="80" cy="146" rx="44" ry="7" fill="rgba(0,0,0,0.16)"/>
-                <!-- Cute tail -->
-                <path d="M112 124 Q136 126 142 114 Q130 112 118 115 Z" fill="#F59F00"/>
-                <!-- Little horn nubs -->
-                <path d="M56 32 Q60 18 68 28 Z" fill="#FFD43B" stroke="#E67700" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M92 28 Q100 18 104 32 Z" fill="#FFD43B" stroke="#E67700" stroke-width="1.5" stroke-linejoin="round"/>
-                <!-- Body -->
-                <path d="M44 96 C32 116, 40 139, 80 139 C120 139, 128 116, 116 96 Z" fill="url(#nailongBody)" stroke="#E67700" stroke-width="1.8"/>
-                <!-- Cream belly -->
-                <ellipse cx="80" cy="114" rx="22" ry="18" fill="#FFF6D6"/>
-                <!-- Waving arm -->
-                <path d="M114 96 Q137 78 130 62" fill="none" stroke="#FFD43B" stroke-width="13" stroke-linecap="round"/>
-                <path d="M114 96 Q137 78 130 62" fill="none" stroke="#FFE873" stroke-width="6" stroke-linecap="round"/>
-                <!-- Head -->
-                <circle cx="80" cy="64" r="38" fill="url(#nailongHead)" stroke="#E67700" stroke-width="1.8"/>
-                <!-- Eyes with sparkle -->
-                <circle cx="65" cy="60" r="6" fill="#1D1D1F"/>
-                <circle cx="95" cy="60" r="6" fill="#1D1D1F"/>
-                <circle cx="67" cy="57.8" r="2.2" fill="#FFFFFF"/>
-                <circle cx="97" cy="57.8" r="2.2" fill="#FFFFFF"/>
-                <circle cx="63.5" cy="62" r="1" fill="rgba(255,255,255,0.65)"/>
-                <circle cx="93.5" cy="62" r="1" fill="rgba(255,255,255,0.65)"/>
-                <!-- Rosy cheeks -->
-                <ellipse cx="55.5" cy="70" rx="6.5" ry="3.8" fill="#FF8787" opacity="0.65"/>
-                <ellipse cx="104.5" cy="70" rx="6.5" ry="3.8" fill="#FF8787" opacity="0.65"/>
-                <!-- Happy smile -->
-                <path d="M72 73 Q80 82 88 73" fill="none" stroke="#D9480F" stroke-width="3" stroke-linecap="round"/>
-                <!-- Popcorn bucket -->
-                <rect x="24" y="96" width="24" height="27" rx="5" fill="url(#popcornCup)" stroke="#FFF5F5" stroke-width="1.5"/>
-                <line x1="31" y1="98" x2="31" y2="121" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="41" y1="98" x2="41" y2="121" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Popcorn kernels -->
-                <circle cx="30" cy="94" r="5.2" fill="#FFF9DB"/>
-                <circle cx="38" cy="91" r="5.5" fill="#FFF9DB"/>
-                <circle cx="43" cy="95" r="4.5" fill="#FFF3BF"/>
-                <circle cx="35" cy="96" r="4.2" fill="#FFE8A1"/>
-              </svg>
+              <img src="/favicon.svg" alt="Nailong" style="width:138px; height:138px; display:block; border-radius:30px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);" />
             </div>
           </div>
         </div>
