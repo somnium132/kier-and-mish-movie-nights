@@ -185,6 +185,9 @@ async def handle_auth_verify(request):
 async def handle_index(request):
     return web.FileResponse(WEB_INDEX)
 
+async def handle_favicon(request):
+    return web.FileResponse(os.path.join(BASE_DIR, "public", "favicon.svg"))
+
 async def handle_status(request):
     guild = client.get_guild(GUILD_ID)
     channels = []
@@ -648,6 +651,7 @@ async def handle_delete_schedule(request):
 async def start_web_server():
     app = web.Application(middlewares=[auth_middleware])
     app.router.add_get("/", handle_index)
+    app.router.add_get("/favicon.svg", handle_favicon)
     app.router.add_get("/api/auth", handle_auth_check)
     app.router.add_post("/api/auth", handle_auth_verify)
     app.router.add_get("/api/status", handle_status)
