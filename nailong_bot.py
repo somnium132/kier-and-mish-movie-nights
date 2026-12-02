@@ -29,7 +29,7 @@ DATA_FILE = os.path.join(BASE_DIR, "watchlist.json")
 META_FILE = os.path.join(BASE_DIR, "watchlist_meta.json")
 WATCHED_FILE = os.path.join(BASE_DIR, "watched.json")
 SCHEDULE_FILE = os.path.join(BASE_DIR, "schedule.json")
-WEB_INDEX = os.path.join(BASE_DIR, "web", "index.html")
+WEB_INDEX = os.path.join(BASE_DIR, "public", "index.html")
 
 MENTION_MAP = {
     "@mishii": "<@874479651454595182>",
