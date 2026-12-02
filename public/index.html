@@ -773,10 +773,6 @@
             <jigg-icon name="home" variant="duotone" size="19" animate="hover" sound></jigg-icon>
             Home
           </button>
-          <button class="nav-item" onclick="switchView('speak', this)">
-            <jigg-icon name="message" variant="duotone" size="19" animate="hover" sound></jigg-icon>
-            Speak
-          </button>
           <button class="nav-item" onclick="switchView('watchlist', this)">
             <jigg-icon name="camera" variant="duotone" size="19" animate="hover" sound></jigg-icon>
             Watchlist
@@ -845,7 +841,7 @@
       <!-- VIEW: HOME -->
       <section id="view-home" class="view-section active">
         <div class="hero">
-          <button class="hero-badge" onclick="switchView('actions', document.querySelectorAll('.nav-item')[4])">
+          <button class="hero-badge" onclick="switchView('actions', document.querySelectorAll('.nav-item')[3])">
             <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--blue)"></jigg-icon>
             Screen 1 Ready &rsaquo;
           </button>
@@ -881,7 +877,6 @@
 
         <div class="section-header">
           <h3>Speak as Nailong</h3>
-          <button class="section-link" onclick="switchView('speak', document.querySelectorAll('.nav-item')[1])">Full View</button>
         </div>
 
         <div class="card soft-card">
@@ -903,69 +898,10 @@
         </div>
 
         <div class="section-header">
-          <h3>Quick Theater Controls</h3>
-        </div>
-        <div class="skills-grid">
-          <button class="skill-card" onclick="quickNowShowing()">
-            <div class="skill-icon ic-purple">
-              <jigg-icon name="megaphone" variant="duotone" size="22" animate="hover" sound></jigg-icon>
-            </div>
-            <div class="skill-text">
-              <strong>Now Showing</strong>
-              <span>Start Screen 1</span>
-            </div>
-          </button>
-          <button class="skill-card" onclick="sendPreset('intermission', 5)">
-            <div class="skill-icon ic-red">
-              <jigg-icon name="clock" variant="duotone" size="22" animate="hover" sound></jigg-icon>
-            </div>
-            <div class="skill-text">
-              <strong>5m Break</strong>
-              <span>Auto-timer</span>
-            </div>
-          </button>
-          <button class="skill-card" onclick="spinWheel()">
-            <div class="skill-icon ic-green">
-              <jigg-icon name="confetti" variant="duotone" size="22" animate="hover" sound></jigg-icon>
-            </div>
-            <div class="skill-text">
-              <strong>Spin Wheel</strong>
-              <span>Pick random</span>
-            </div>
-          </button>
-          <button class="skill-card" onclick="switchView('reviews', document.querySelectorAll('.nav-item')[3])">
-            <div class="skill-icon ic-amber">
-              <jigg-icon name="star" variant="duotone" size="22" animate="hover" sound></jigg-icon>
-            </div>
-            <div class="skill-text">
-              <strong>Rate Movie</strong>
-              <span>Post review</span>
-            </div>
-          </button>
-        </div>
-
-        <div class="section-header">
           <h3>Movie Watchlist</h3>
-          <button class="section-link" onclick="switchView('watchlist', document.querySelectorAll('.nav-item')[2])">Manage All</button>
+          <button class="section-link" onclick="switchView('watchlist', document.querySelectorAll('.nav-item')[1])">Manage All</button>
         </div>
         <div class="movie-shelf" id="homeMovieShelf"></div>
-      </section>
-
-      <!-- VIEW: SPEAK -->
-      <section id="view-speak" class="view-section">
-        <div class="card">
-          <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
-            <jigg-icon name="message" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
-            Full Message Composer
-          </h3>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:0">Send messages as Nailong to any channel in your server.</p>
-          <select class="form-input" id="channelSelect2" onchange="syncChannel(this.value)"></select>
-          <textarea class="form-input" id="messageInput2" style="min-height:140px" placeholder="Write your message..."></textarea>
-          <button class="hero-btn" onclick="sendMessageFrom('messageInput2', 'channelSelect2')">
-            <jigg-icon name="send" variant="solid" size="16" animate="hover" sound></jigg-icon>
-            Send Message
-          </button>
-        </div>
       </section>
 
       <!-- VIEW: WATCHLIST -->
@@ -1326,8 +1262,9 @@
         const data = await res.json();
         intermissionEndsAt = data.intermission_ends_at || 0;
 
-        ['channelSelect', 'channelSelect2'].forEach(id => {
+        ['channelSelect'].forEach(id => {
           const sel = document.getElementById(id);
+          if (!sel) return;
           const current = sel.value;
           sel.innerHTML = '';
           data.channels.forEach(ch => {
@@ -1540,7 +1477,7 @@
     }
 
     async function inspectMovie(title) {
-      switchView('watchlist', document.querySelectorAll('.nav-item')[2]);
+      switchView('watchlist', document.querySelectorAll('.nav-item')[1]);
       const spot = document.getElementById('movieSpotlight');
       spot.innerHTML = `<div class="spotlight-box"><div style="font-size:0.85rem; color:var(--text-muted)">Loading info for <strong>${title}</strong>...</div></div>`;
       try {
@@ -1586,7 +1523,7 @@
 
     function reviewMovie(title) {
       document.getElementById('revMovie').value = title;
-      switchView('reviews', document.querySelectorAll('.nav-item')[3]);
+      switchView('reviews', document.querySelectorAll('.nav-item')[2]);
     }
 
     function insertText(txt) {
@@ -1909,7 +1846,7 @@
     let selectedCalDate = new Date().toISOString().slice(0, 10);
 
     function scheduleFromMovie(title) {
-      switchView('actions', document.querySelectorAll('.nav-item')[4]);
+      switchView('actions', document.querySelectorAll('.nav-item')[3]);
       const sel = document.getElementById('schedMovieSelect');
       if (sel) sel.value = title;
       document.getElementById('schedDate').value = selectedCalDate;
