@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nailong • Movie Theater Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/jiggicons@0.1.3/auto.js"></script>
+  <style>
+    :root {
+      --bg-app: #f6f8fc;
+      --bg-white: #ffffff;
+      --bg-soft-blue: #eef5ff;
+      --bg-active-nav: #e7f1ff;
+      --border: #e4eaf3;
+      --border-strong: #d4deed;
+      --text-main: #151b2c;
+      --text-muted: #68738c;
+      --blue: #1877f2;
+      --blue-hover: #0e66da;
+      --gold: #f5b400;
+      --green: #16a34a;
+      --red: #ef4444;
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --shadow-xs: 0 1px 2px rgba(21, 27, 44, 0.04);
+      --shadow-sm: 0 4px 12px rgba(21, 27, 44, 0.04), 0 1px 2px rgba(21, 27, 44, 0.03);
+      --shadow-md: 0 12px 28px rgba(24, 39, 75, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    jigg-icon { vertical-align: middle; flex-shrink: 0; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 232px 1fr 300px;
+      min-height: 100vh;
+      max-width: 1440px;
+      margin: 0 auto;
+      background: var(--bg-app);
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      background: var(--bg-white);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 8px 18px 8px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ffe066 0%, #ffb703 100%);
+      color: #151b2c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.28), inset 0 1px 0 rgba(255,255,255,0.5);
+      transition: transform 0.35s var(--spring);
+      cursor: pointer;
+    }
+    .brand-logo:hover { transform: scale(1.06) rotate(-4deg); }
+    .brand-text h2 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.1; }
+    .brand-text span { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s var(--spring);
+    }
+    .nav-item:hover { background: #f5f8ff; color: var(--text-main); transform: translateX(2px); }
+    .nav-item:active { transform: scale(0.98); }
+    .nav-item.active { background: var(--bg-active-nav); color: var(--blue); border-color: #d6e7ff; }
+
+    .sidebar-promo {
+      background: linear-gradient(160deg, #eef6ff 0%, #ddeaff 100%);
+      border: 1px solid #d0e3ff;
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-top: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .promo-crown {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      background: #fff;
+      color: var(--blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-promo h4 { margin: 0 0 4px 0; font-size: 0.88rem; font-weight: 700; }
+    .sidebar-promo p { margin: 0 0 12px 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+    .btn-pill {
+      width: 100%;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.28s var(--spring), background 0.15s;
+    }
+    .btn-pill:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-pill:active { transform: scale(0.97); }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 8px 4px 8px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .profile-left { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd166, #ff8fab);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .profile-info strong { display: block; font-size: 0.85rem; line-height: 1.2; }
+    .profile-info span { font-size: 0.73rem; color: var(--text-muted); }
+
+    /* MAIN CENTER */
+    .main { padding: 20px 24px; overflow-y: auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .search-box { flex: 1; max-width: 380px; position: relative; }
+    .search-box input {
+      width: 100%;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px 10px 38px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: var(--shadow-xs);
+    }
+    .search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); display: flex; }
+    .stats-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: var(--shadow-xs);
+    }
+    .timer-pill {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #b45309;
+      display: none;
+    }
+    .timer-pill.active { display: inline-flex; }
+    .sound-toggle { cursor: pointer; transition: transform 0.25s var(--spring), border-color 0.15s; }
+    .sound-toggle:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .sound-toggle.muted { color: var(--text-muted); opacity: 0.78; }
+    .dot-online { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
+    .dot-offline { background: var(--red); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18); }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(125deg, #a3d8ff 0%, #cfeaff 54%, #eaf5ff 100%);
+      border: 1px solid #cde4ff;
+      border-radius: 22px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-md);
+      min-height: 200px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 62%; }
+    .hero h1 { margin: 0 0 8px 0; font-size: 1.82rem; font-weight: 800; line-height: 1.15; color: #131c31; }
+    .hero h1 .highlight { color: var(--blue); }
+    .hero p { margin: 0 0 18px 0; font-size: 0.92rem; color: #364563; font-weight: 500; }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(24, 119, 242, 0.26);
+      transition: transform 0.3s var(--spring), background 0.15s;
+    }
+    .hero-btn:hover { background: var(--blue-hover); transform: translateY(-2px); }
+    .hero-btn:active { transform: scale(0.97); }
+
+    .hero-badge {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      z-index: 3;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-mascot {
+      position: relative;
+      z-index: 2;
+      width: 152px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.4s var(--spring);
+      cursor: pointer;
+    }
+    .hero-mascot:hover { transform: scale(1.05) rotate(2deg); }
+
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 11px 0; }
+    .section-header h3 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+    .section-link { font-size: 0.81rem; font-weight: 700; color: var(--blue); background: none; border: none; cursor: pointer; font-family: inherit; }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .soft-card { background: linear-gradient(135deg, #f2f7ff 0%, #f8fbff 100%); border: 1px solid #dbe8fc; }
+
+    .composer-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .select-pill {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+      cursor: pointer;
+    }
+    .chip-btn {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.25s var(--spring), border-color 0.15s;
+    }
+    .chip-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .chip-btn.selected-kier { background: #ffedd5; border-color: #ea580c; color: #ea580c; }
+    .chip-btn.selected-mish { background: #ffe4ea; border-color: #e11d48; color: #e11d48; }
+
+    .composer-row { display: flex; gap: 12px; align-items: flex-end; }
+    .composer-row textarea {
+      flex: 1;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      min-height: 70px;
+      resize: vertical;
+      outline: none;
+      color: var(--text-main);
+    }
+
+    /* 4 QUICK SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+    .skill-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--spring), border-color 0.15s, box-shadow 0.2s;
+      text-align: left;
+      font-family: inherit;
+    }
+    .skill-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+    .skill-icon { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ic-purple { background: #f3e8ff; color: var(--purple); }
+    .ic-red { background: #fee2e2; color: var(--red); }
+    .ic-green { background: #dcfce7; color: var(--green); }
+    .ic-amber { background: #fef3c7; color: var(--amber); }
+    .skill-text strong { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+    .skill-text span { font-size: 0.73rem; color: var(--text-muted); }
+
+    /* WATCHLIST BENTO SHELF */
+    .movie-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 11px; }
+    .movie-tile {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), border-color 0.15s, box-shadow 0.2s;
+    }
+    .movie-tile:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-sm); }
+    .movie-tile-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .movie-thumb { width: 38px; height: 52px; border-radius: 8px; object-fit: cover; background: #eef3fb; flex-shrink: 0; box-shadow: 0 2px 6px rgba(21, 27, 44, 0.1); }
+    .movie-badge { width: 38px; height: 52px; border-radius: 8px; background: #fff6d6; color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .movie-title-wrap { min-width: 0; flex: 1; }
+    .movie-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
+    .movie-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .sug-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .sug-kier { background: #ffedd5; color: #ea580c; }
+    .sug-mish { background: #ffe4ea; color: #e11d48; }
+
+    .tile-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .tile-btn { border: none; background: none; color: var(--text-muted); cursor: pointer; font-size: 0.82rem; padding: 4px 6px; border-radius: 6px; }
+    .tile-btn.watch:hover { color: var(--green); background: #dcfce7; }
+    .tile-btn.del:hover { color: var(--red); background: #fee2e2; }
+
+    /* MOVIE INFO CARDS & SEARCH */
+    .suggester-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .movie-search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; margin-bottom: 18px; }
+    .movie-info-card {
+      background: #f8fbff;
+      border: 1px solid #dbe7fa;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform 0.25s var(--spring), border-color 0.15s;
+    }
+    .movie-info-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .movie-poster { width: 58px; height: 84px; border-radius: 9px; object-fit: cover; background: #e6ecf5; flex-shrink: 0; }
+    .movie-info-body { flex: 1; min-width: 0; }
+    .movie-info-title { font-weight: 700; font-size: 0.9rem; color: var(--text-main); margin-bottom: 3px; }
+    .movie-meta { font-size: 0.75rem; color: var(--blue); font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .movie-cast { font-size: 0.76rem; color: var(--text-muted); line-height: 1.35; margin-bottom: 6px; }
+    .movie-desc { font-size: 0.79rem; color: #364158; line-height: 1.45; margin-bottom: 9px; }
+    .genre-pill {
+      background: #eef4ff;
+      color: var(--blue);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .score-pill {
+      background: #fef3c7;
+      color: #b45309;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .movie-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* CALENDAR & SCHEDULER */
+    .cal-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .cal-layout { grid-template-columns: 1fr; } }
+    .cal-box {
+      background: #f8fbff;
+      border: 1px solid #dbe7fa;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .cal-head strong { font-size: 0.95rem; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-height: 44px;
+      padding: 5px 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 3px;
+      transition: all 0.15s;
+    }
+    .cal-day:hover { border-color: var(--blue); background: #f2f7ff; }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-day.today { border-color: #93c5fd; background: #eff6ff; color: var(--blue); }
+    .cal-day.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .cal-day.has-event::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .cal-day.selected.has-event::after { background: #fde047; }
+    .sched-list { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
+    .sched-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f8fbff;
+      border: 1px solid #dbe7fa;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .sched-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .sched-date-badge {
+      background: var(--blue);
+      color: #fff;
+      border-radius: 10px;
+      padding: 5px 9px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .spotlight-box {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #eef5ff 0%, #ffffff 100%);
+      border: 1px solid #cfe0fb;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* RIGHT SIDEBAR */
+    .right-panel { border-left: 1px solid var(--border); background: var(--bg-app); padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .goal-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .goal-top { display: flex; align-items: center; gap: 14px; margin: 10px 0 14px 0; }
+    .ring-wrap { width: 72px; height: 72px; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ring-text { position: absolute; text-align: center; font-size: 0.78rem; font-weight: 800; line-height: 1.1; }
+    .ring-text span { display: block; font-size: 0.62rem; color: var(--text-muted); font-weight: 500; }
+    .week-dots { display: flex; justify-content: space-between; text-align: center; font-size: 0.69rem; color: var(--text-muted); font-weight: 500; }
+    .w-dot { width: 22px; height: 22px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; background: #edf2f9; color: var(--text-muted); }
+    .w-dot.done { background: var(--blue); color: #fff; }
+
+    .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 245px; overflow-y: auto; }
+    .feed-row { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 12px; background: #f7faff; border: 1px solid #eaf1fc; font-size: 0.79rem; }
+    .feed-avatar { width: 26px; height: 26px; border-radius: 50%; background: #ffe066; color: #151b2c; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+    .feed-body strong { font-size: 0.78rem; color: var(--text-main); }
+    .feed-time { font-size: 0.68rem; color: var(--text-muted); margin-left: 4px; }
+    .feed-msg { color: #3c4863; word-break: break-word; margin-top: 2px; }
+
+    .form-input {
+      width: 100%;
+      background: #f7f9fd;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--blue); background: #fff; }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* PASSCODE MODAL */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .auth-overlay.show { display: flex; }
+    .auth-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 26px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+    }
+
+    /* SPINNING ROULETTE WHEEL MODAL */
+    .wheel-box {
+      background: #fff;
+      border-radius: 26px;
+      padding: 0 0 22px 0;
+      width: 450px;
+      max-width: 94vw;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.34);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #dbe7fa;
+    }
+    .wheel-header {
+      background: linear-gradient(135deg, #e0f0ff 0%, #f3f8ff 100%);
+      padding: 16px 22px;
+      border-bottom: 1px solid #dbe7fa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wheel-body { padding: 14px 22px 0 22px; }
+    .wheel-stage {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      margin: 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #wheelCanvas {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      box-shadow: 0 14px 34px rgba(24, 39, 75, 0.18);
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22));
+      transition: transform 0.08s ease;
+    }
+    .wheel-pointer.tick { transform: translateX(-50%) rotate(-14deg); }
+    .wheel-hub {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      border: 4px solid #182033;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      z-index: 4;
+    }
+    .wheel-result {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #eef5ff 0%, #ffffff 100%);
+      border: 1px solid #cfe0fb;
+      border-radius: 16px;
+      padding: 13px;
+      display: none;
+      align-items: center;
+      gap: 13px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+    .wheel-result.show { display: flex; animation: popIn 0.32s var(--spring); }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #151b2c;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.25s var(--spring);
+      transform: translateY(8px);
+      z-index: 999;
+    }
+    .toast-bar.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1120px) {
+      .app-shell { grid-template-columns: 205px 1fr; }
+      .right-panel { display: none; }
+    }
+    @media (max-width: 760px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .hero-content { max-width: 100%; }
+      .hero-mascot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- PASSCODE MODAL -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+      <div class="promo-crown" style="margin-bottom:12px">
+        <jigg-icon name="lock" variant="duotone" size="22" animate="hover"></jigg-icon>
+      </div>
+      <h3 style="margin:0 0 6px 0">Nailong Theater Lock</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 14px 0">Enter the shared passcode to control Nailong.</p>
+      <input type="password" id="passcodeInput" class="form-input" placeholder="Passcode..." onkeydown="if(event.key==='Enter') submitPasscode()" />
+      <button class="btn-pill" onclick="submitPasscode()">Unlock</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo" onclick="this.querySelector('jigg-icon')?.play?.()">
+            <jigg-icon name="bot" variant="duotone" size="22" animate="hover" sound></jigg-icon>
+          </div>
+          <div class="brand-text">
+            <h2>Nailong</h2>
+            <span>Watch • Chat • Rate</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" onclick="switchView('home', this)">
+            <jigg-icon name="home" variant="duotone" size="19" animate="hover" sound></jigg-icon>
+            Home
+          </button>
+          <button class="nav-item" onclick="switchView('speak', this)">
+            <jigg-icon name="message" variant="duotone" size="19" animate="hover" sound></jigg-icon>
+            Speak
+          </button>
+          <button class="nav-item" onclick="switchView('watchlist', this)">
+            <jigg-icon name="camera" variant="duotone" size="19" animate="hover" sound></jigg-icon>
+            Watchlist
+          </button>
+          <button class="nav-item" onclick="switchView('reviews', this)">
+            <jigg-icon name="star" variant="duotone" size="19" animate="hover" sound></jigg-icon>
+            Reviews
+          </button>
+          <button class="nav-item" onclick="switchView('actions', this)">
+            <jigg-icon name="megaphone" variant="duotone" size="19" animate="hover" sound></jigg-icon>
+            Theater
+          </button>
+        </nav>
+
+        <div class="sidebar-promo">
+          <div class="promo-crown">
+            <jigg-icon name="bell" variant="duotone" size="20" animate="hover" sound></jigg-icon>
+          </div>
+          <h4>Movie Night Pass</h4>
+          <p>Ping Kier &amp; mishii directly into Screen 1 with one tap!</p>
+          <button class="btn-pill" onclick="sendPreset('ping_night')">
+            <jigg-icon name="send" variant="solid" size="15" animate="hover" sound></jigg-icon>
+            Ping Both
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-left">
+          <div class="avatar">M</div>
+          <div class="profile-info">
+            <strong>mishii &amp; Kier</strong>
+            <span>Screen 1 • VIP</span>
+          </div>
+        </div>
+        <jigg-icon name="heart" variant="duotone" size="18" style="color:#ef4444" animate="hover" sound></jigg-icon>
+      </div>
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <main class="main">
+      <div class="topbar">
+        <div class="search-box">
+          <span class="search-icon">
+            <jigg-icon name="eye" variant="outline" size="16" animate="hover"></jigg-icon>
+          </span>
+          <input type="text" id="searchInput" placeholder="Search watchlist movies..." oninput="filterMovies()" />
+        </div>
+
+        <div class="stats-pills">
+          <div class="stat-pill timer-pill" id="timerPill">
+            <jigg-icon name="clock" variant="duotone" size="15"></jigg-icon>
+            <span id="timerText">05:00</span>
+          </div>
+          <button class="stat-pill sound-toggle" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Jiggicons sound">
+            <jigg-icon name="headphones" variant="duotone" size="16" animate="hover" sound></jigg-icon>
+            <span id="soundLabel">Sound On</span>
+          </button>
+          <div class="stat-pill">
+            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--blue)"></jigg-icon>
+            <span id="movieCountPill">0</span> Queued
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: HOME -->
+      <section id="view-home" class="view-section active">
+        <div class="hero">
+          <button class="hero-badge" onclick="switchView('actions', document.querySelectorAll('.nav-item')[4])">
+            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--blue)"></jigg-icon>
+            Screen 1 Ready &rsaquo;
+          </button>
+          <div class="hero-content">
+            <h1 id="greetingHeading">Good afternoon,<br><span class="highlight">mishii and kier!</span></h1>
+            <p>One movie closer to your next cozy night together.</p>
+            <button class="hero-btn" onclick="spinWheel()">
+              <jigg-icon name="confetti" variant="solid" size="17" animate="hover" sound></jigg-icon>
+              Spin the Wheel &rarr;
+            </button>
+          </div>
+          <div class="hero-mascot" title="Boop Nailong!">
+            <svg viewBox="0 0 160 160" width="148" height="148" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="80" cy="146" rx="44" ry="8" fill="rgba(24,119,242,0.14)"/>
+              <path d="M44 98 C34 115, 42 138, 80 138 C118 138, 126 115, 116 98 Z" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/>
+              <ellipse cx="80" cy="112" rx="22" ry="18" fill="#fff3bf"/>
+              <circle cx="80" cy="64" r="38" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/>
+              <circle cx="65" cy="60" r="6" fill="#182033"/>
+              <circle cx="95" cy="60" r="6" fill="#182033"/>
+              <circle cx="67" cy="58" r="2" fill="#fff"/>
+              <circle cx="97" cy="58" r="2" fill="#fff"/>
+              <ellipse cx="56" cy="70" rx="6" ry="3.5" fill="#ff8787" opacity="0.6"/>
+              <ellipse cx="104" cy="70" rx="6" ry="3.5" fill="#ff8787" opacity="0.6"/>
+              <path d="M72 74 Q80 82 88 74" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+              <path d="M114 96 Q138 78 130 62" fill="none" stroke="#ffd43b" stroke-width="14" stroke-linecap="round"/>
+              <rect x="26" y="96" width="22" height="26" rx="4" fill="#ff6b6b" stroke="#fff" stroke-width="1.5"/>
+              <circle cx="32" cy="94" r="5" fill="#fff9db"/>
+              <circle cx="40" cy="92" r="5" fill="#fff9db"/>
+              <circle cx="36" cy="96" r="4" fill="#fff3bf"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Speak as Nailong</h3>
+          <button class="section-link" onclick="switchView('speak', document.querySelectorAll('.nav-item')[1])">Full View</button>
+        </div>
+
+        <div class="card soft-card">
+          <div class="composer-top">
+            <select class="select-pill" id="channelSelect" onchange="loadFeed()"></select>
+            <button class="chip-btn" onclick="insertText('@mishii ')">@mishii</button>
+            <button class="chip-btn" onclick="insertText('@Kier ')">@Kier</button>
+            <button class="chip-btn" onclick="insertText('🍿 ')">🍿</button>
+            <button class="chip-btn" onclick="insertText('🥺 ')">🥺</button>
+            <button class="chip-btn" onclick="insertText('✨ ')">✨</button>
+          </div>
+          <div class="composer-row">
+            <textarea id="messageInput" placeholder="Make Nailong say something in Discord..."></textarea>
+            <button class="hero-btn" onclick="sendMessage()">
+              <jigg-icon name="send" variant="solid" size="16" animate="hover" sound></jigg-icon>
+              Send
+            </button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Quick Theater Controls</h3>
+        </div>
+        <div class="skills-grid">
+          <button class="skill-card" onclick="quickNowShowing()">
+            <div class="skill-icon ic-purple">
+              <jigg-icon name="megaphone" variant="duotone" size="22" animate="hover" sound></jigg-icon>
+            </div>
+            <div class="skill-text">
+              <strong>Now Showing</strong>
+              <span>Start Screen 1</span>
+            </div>
+          </button>
+          <button class="skill-card" onclick="sendPreset('intermission', 5)">
+            <div class="skill-icon ic-red">
+              <jigg-icon name="clock" variant="duotone" size="22" animate="hover" sound></jigg-icon>
+            </div>
+            <div class="skill-text">
+              <strong>5m Break</strong>
+              <span>Auto-timer</span>
+            </div>
+          </button>
+          <button class="skill-card" onclick="spinWheel()">
+            <div class="skill-icon ic-green">
+              <jigg-icon name="confetti" variant="duotone" size="22" animate="hover" sound></jigg-icon>
+            </div>
+            <div class="skill-text">
+              <strong>Spin Wheel</strong>
+              <span>Pick random</span>
+            </div>
+          </button>
+          <button class="skill-card" onclick="switchView('reviews', document.querySelectorAll('.nav-item')[3])">
+            <div class="skill-icon ic-amber">
+              <jigg-icon name="star" variant="duotone" size="22" animate="hover" sound></jigg-icon>
+            </div>
+            <div class="skill-text">
+              <strong>Rate Movie</strong>
+              <span>Post review</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="section-header">
+          <h3>Movie Watchlist</h3>
+          <button class="section-link" onclick="switchView('watchlist', document.querySelectorAll('.nav-item')[2])">Manage All</button>
+        </div>
+        <div class="movie-shelf" id="homeMovieShelf"></div>
+      </section>
+
+      <!-- VIEW: SPEAK -->
+      <section id="view-speak" class="view-section">
+        <div class="card">
+          <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
+            <jigg-icon name="message" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+            Full Message Composer
+          </h3>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-top:0">Send messages as Nailong to any channel in your server.</p>
+          <select class="form-input" id="channelSelect2" onchange="syncChannel(this.value)"></select>
+          <textarea class="form-input" id="messageInput2" style="min-height:140px" placeholder="Write your message..."></textarea>
+          <button class="hero-btn" onclick="sendMessageFrom('messageInput2', 'channelSelect2')">
+            <jigg-icon name="send" variant="solid" size="16" animate="hover" sound></jigg-icon>
+            Send Message
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: WATCHLIST -->
+      <section id="view-watchlist" class="view-section">
+        <div class="card">
+          <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
+            <jigg-icon name="camera" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+            Manage Watchlist
+          </h3>
+          <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap">
+            <input type="text" class="form-input" id="newMovieInput" style="margin-bottom:0; flex:1; min-width:200px" placeholder="Search or add a movie title (e.g. Purple Hearts)..." oninput="debouncedMovieSearch()" />
+            <button class="chip-btn" style="padding:0 16px; height:40px" onclick="searchMovieInfo()">
+              <jigg-icon name="eye" variant="duotone" size="16"></jigg-icon>
+              Search Info
+            </button>
+            <button class="hero-btn" style="white-space:nowrap" onclick="addMovie()">+ Add Movie</button>
+          </div>
+
+          <div class="suggester-bar">
+            <span>Suggested by:</span>
+            <button type="button" class="chip-btn selected-mish" id="tagMish" onclick="selectSuggester('Mish')">Mish</button>
+            <button type="button" class="chip-btn" id="tagKier" onclick="selectSuggester('Kier')">Kier</button>
+            <label style="display:inline-flex; align-items:center; gap:5px; margin-left:auto; cursor:pointer; font-size:0.8rem">
+              <input type="checkbox" id="syncDiscordChk" checked /> Also post to #to-watch
+            </label>
+          </div>
+
+          <div id="movieSearchResults"></div>
+
+          <div class="section-header" style="margin-top:14px">
+            <h3 style="font-size:0.95rem">Saved Queue (Click any movie for info)</h3>
+          </div>
+          <div class="movie-shelf" id="fullMovieShelf"></div>
+          <div id="movieSpotlight"></div>
+
+          <div id="watchedSection" style="margin-top:20px; display:none">
+            <div class="section-header">
+              <h3 style="font-size:0.95rem">Watched History</h3>
+            </div>
+            <div class="movie-shelf" id="watchedShelf"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: REVIEWS -->
+      <section id="view-reviews" class="view-section">
+        <div class="card">
+          <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
+            <jigg-icon name="star" variant="duotone" size="20" style="color:var(--amber)"></jigg-icon>
+            Post Movie Review Card
+          </h3>
+          <select class="form-input" id="revMovieSelect" onchange="if(this.value) document.getElementById('revMovie').value=this.value">
+            <option value="">Pick a movie from Watchlist / Watched...</option>
+          </select>
+          <input type="text" class="form-input" id="revMovie" placeholder="Movie Title (e.g. Once We Were Us)" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+            <select class="form-input" id="revReviewer">
+              <option value="mishii">mishii</option>
+              <option value="Kier">Kier</option>
+            </select>
+            <input type="number" class="form-input" id="revRating" min="1" max="10" step="0.5" placeholder="Rating (1-10)" />
+          </div>
+          <input type="text" class="form-input" id="revScene" placeholder="Favorite Scene (optional)" />
+          <textarea class="form-input" id="revNotes" style="min-height:90px" placeholder="Quick review thoughts..."></textarea>
+          <button class="hero-btn" onclick="postReview()">
+            <jigg-icon name="star" variant="solid" size="16" animate="hover" sound></jigg-icon>
+            Post to #reviews-and-ratings
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: ACTIONS -->
+      <section id="view-actions" class="view-section">
+        <div class="card">
+          <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
+            <jigg-icon name="megaphone" variant="duotone" size="20" style="color:var(--purple)"></jigg-icon>
+            Theater Announcements
+          </h3>
+          <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:6px">Announce Now Showing (Connected to Watchlist)</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; margin-bottom:14px">
+            <select class="form-input" id="nowShowingSelect" style="margin-bottom:0" onchange="if(this.value) document.getElementById('nowShowingInput').value=this.value">
+              <option value="">Choose from Watchlist...</option>
+            </select>
+            <input type="text" class="form-input" id="nowShowingInput" style="margin-bottom:0" placeholder="Or type movie title..." />
+            <button class="hero-btn" onclick="sendPreset('now_showing')">Announce</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button class="chip-btn" style="padding:10px 16px" onclick="sendPreset('intermission', 5)">
+              <jigg-icon name="clock" variant="duotone" size="16"></jigg-icon> 5-Min Intermission
+            </button>
+            <button class="chip-btn" style="padding:10px 16px" onclick="sendPreset('intermission', 10)">
+              <jigg-icon name="clock" variant="duotone" size="16"></jigg-icon> 10-Min Intermission
+            </button>
+            <button class="chip-btn" style="padding:10px 16px" onclick="sendPreset('ping_night')">
+              <jigg-icon name="bell" variant="duotone" size="16"></jigg-icon> Ping Kier &amp; mishii
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
+            <jigg-icon name="calendar" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+            Movie Showing Calendar
+          </h3>
+          <div class="cal-layout">
+            <div class="cal-box">
+              <div class="cal-head">
+                <button class="chip-btn" onclick="changeCalMonth(-1)">&lsaquo; Prev</button>
+                <strong id="calMonthLabel">Month Year</strong>
+                <button class="chip-btn" onclick="changeCalMonth(1)">Next &rsaquo;</button>
+              </div>
+              <div class="cal-grid" id="calGrid"></div>
+            </div>
+
+            <div>
+              <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:5px">Select Watchlist Movie</label>
+              <select class="form-input" id="schedMovieSelect"></select>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+                <div>
+                  <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:5px">Date</label>
+                  <input type="date" class="form-input" id="schedDate" />
+                </div>
+                <div>
+                  <label style="font-size:0.82rem; color:var(--text-muted); display:block; margin-bottom:5px">Time</label>
+                  <input type="time" class="form-input" id="schedTime" value="21:00" />
+                </div>
+              </div>
+
+              <input type="text" class="form-input" id="schedNotes" placeholder="Notes (e.g. Grab popcorn & drinks!)" />
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.82rem; color:var(--text-muted); margin-bottom:12px; cursor:pointer">
+                <input type="checkbox" id="schedDiscordChk" checked /> Post schedule in Discord #schedule
+              </label>
+              <button class="hero-btn" style="width:100%; justify-content:center" onclick="scheduleMovie()">
+                <jigg-icon name="calendar" variant="solid" size="16" animate="hover" sound></jigg-icon>
+                Schedule Showing
+              </button>
+            </div>
+          </div>
+
+          <div class="section-header" style="margin-top:18px; margin-bottom:6px">
+            <h3 style="font-size:0.95rem">Upcoming Scheduled Screenings</h3>
+          </div>
+          <div class="sched-list" id="schedList">Loading schedule...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-panel">
+      <div class="goal-card">
+        <div class="section-header" style="margin-bottom:4px">
+          <h3 style="font-size:0.95rem">Movie Progress</h3>
+          <jigg-icon name="trophy" variant="duotone" size="18" style="color:var(--amber)" animate="hover" sound></jigg-icon>
+        </div>
+        <div class="goal-top">
+          <div class="ring-wrap">
+            <svg width="72" height="72" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="30" fill="none" stroke="#e9eef7" stroke-width="6"/>
+              <circle id="goalRing" cx="36" cy="36" r="30" fill="none" stroke="#1877f2" stroke-width="6"
+                      stroke-dasharray="188.5" stroke-dashoffset="188.5" stroke-linecap="round"
+                      transform="rotate(-90 36 36)"/>
+            </svg>
+            <div class="ring-text">
+              <strong id="ringCount">0</strong>
+              <span>watched</span>
+            </div>
+          </div>
+          <div>
+            <strong style="font-size:0.88rem" id="goalTitle">Ready to watch!</strong>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px" id="goalSub">Mark movies watched to fill the ring.</div>
+          </div>
+        </div>
+        <div class="week-dots" id="weekDots">
+          <div><div class="w-dot" data-day="0"></div>Mon</div>
+          <div><div class="w-dot" data-day="1"></div>Tue</div>
+          <div><div class="w-dot" data-day="2"></div>Wed</div>
+          <div><div class="w-dot" data-day="3"></div>Thu</div>
+          <div><div class="w-dot" data-day="4"></div>Fri</div>
+          <div><div class="w-dot" data-day="5"></div>Sat</div>
+          <div><div class="w-dot" data-day="6"></div>Sun</div>
+        </div>
+      </div>
+
+      <div class="goal-card" style="flex:1; display:flex; flex-direction:column;">
+        <div class="section-header">
+          <h3 style="font-size:0.95rem">Live Channel Feed</h3>
+          <span style="font-size:0.72rem; color:var(--text-muted)">Auto-sync</span>
+        </div>
+        <div class="feed-list" id="feedList">Loading...</div>
+      </div>
+
+      <div class="sidebar-promo" style="margin-top:0">
+        <div class="promo-crown">
+          <jigg-icon name="gift" variant="duotone" size="20" animate="hover" sound></jigg-icon>
+        </div>
+        <h4>Can't decide tonight?</h4>
+        <p>Let Nailong spin the roulette wheel and announce it in Discord!</p>
+        <button class="btn-pill" onclick="spinWheel()">
+          <jigg-icon name="confetti" variant="solid" size="15" animate="hover" sound></jigg-icon>
+          Spin Roulette
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SPINNING ROULETTE MODAL -->
+  <div class="auth-overlay" id="wheelModal" onclick="if(event.target===this && !isSpinning) closeWheelModal()">
+    <div class="wheel-box">
+      <div class="wheel-header">
+        <div style="text-align:left">
+          <h3 style="margin:0; font-size:1.08rem; display:flex; align-items:center; gap:8px">
+            <jigg-icon name="confetti" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+            Movie Roulette Wheel
+          </h3>
+          <div id="wheelStatus" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px">Spinning your watchlist...</div>
+        </div>
+        <button class="tile-btn del" onclick="if(!isSpinning) closeWheelModal()">✕</button>
+      </div>
+
+      <div class="wheel-body">
+        <div class="wheel-stage">
+          <div class="wheel-pointer" id="wheelPointer">
+            <svg width="30" height="34" viewBox="0 0 30 34">
+              <path d="M15 33L3 9C1.5 5.5 4 1 8 1H22C26 1 28.5 5.5 27 9L15 33Z" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
+              <circle cx="15" cy="9" r="3.5" fill="#ffffff"/>
+            </svg>
+          </div>
+          <canvas id="wheelCanvas" width="340" height="340"></canvas>
+          <div class="wheel-hub">
+            <jigg-icon name="bot" variant="duotone" size="24" style="color:#f59e0b"></jigg-icon>
+          </div>
+        </div>
+
+        <div class="wheel-result" id="wheelResult"></div>
+
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:16px">
+          <button class="hero-btn" id="respinBtn" onclick="startWheelSpin()">
+            <jigg-icon name="confetti" variant="solid" size="16"></jigg-icon>
+            Spin Again
+          </button>
+          <button class="chip-btn" style="padding:9px 18px" onclick="if(!isSpinning) closeWheelModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-bar" id="toastBar"></div>
+
+  <script>
+    let allMovies = [];
+    let movieDetails = {};
+    let watchedMovies = [];
+    let selectedSuggester = 'Mish';
+    let soundEnabled = true;
+    let intermissionEndsAt = 0;
+
+    function getPasscode() {
+      return localStorage.getItem('nailong_passcode') || '';
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = Object.assign({}, options.headers || {});
+      const code = getPasscode();
+      if (code) headers['X-Passcode'] = code;
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (res.status === 401) {
+        document.getElementById('authOverlay').classList.add('show');
+      }
+      return res;
+    }
+
+    async function checkAuthAndInit() {
+      try {
+        const res = await fetch('/api/auth');
+        const data = await res.json();
+        if (data.required) {
+          const check = await apiFetch('/api/auth', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ passcode: getPasscode() })
+          });
+          if (!check.ok) {
+            document.getElementById('authOverlay').classList.add('show');
+            return;
+          }
+        }
+      } catch (e) {}
+      loadStatus();
+      loadWatchlist();
+      loadSchedule();
+    }
+
+    async function submitPasscode() {
+      const code = document.getElementById('passcodeInput').value.trim();
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: code })
+      });
+      if (res.ok) {
+        localStorage.setItem('nailong_passcode', code);
+        document.getElementById('authOverlay').classList.remove('show');
+        loadStatus();
+        loadWatchlist();
+        loadSchedule();
+      } else {
+        showToast('Wrong passcode!');
+      }
+    }
+
+    function selectSuggester(who) {
+      selectedSuggester = who;
+      document.getElementById('tagMish').className = who === 'Mish' ? 'chip-btn selected-mish' : 'chip-btn';
+      document.getElementById('tagKier').className = who === 'Kier' ? 'chip-btn selected-kier' : 'chip-btn';
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      const label = document.getElementById('soundLabel');
+      btn.classList.toggle('muted', !soundEnabled);
+      label.textContent = soundEnabled ? 'Sound On' : 'Muted';
+      document.querySelectorAll('jigg-icon').forEach(el => {
+        if (soundEnabled) el.setAttribute('sound', '');
+        else el.removeAttribute('sound');
+      });
+    }
+
+    function updateGreeting() {
+      const hr = new Date().getHours();
+      let greet = "Good evening,";
+      if (hr < 12) greet = "Good morning,";
+      else if (hr < 18) greet = "Good afternoon,";
+      document.getElementById("greetingHeading").innerHTML = `${greet}<br><span class="highlight">mishii and kier!</span>`;
+    }
+
+    function switchView(name, btn) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`view-${name}`).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      bar.textContent = msg;
+      bar.classList.add('show');
+      setTimeout(() => bar.classList.remove('show'), 3200);
+    }
+
+    async function loadStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+        intermissionEndsAt = data.intermission_ends_at || 0;
+
+        ['channelSelect', 'channelSelect2'].forEach(id => {
+          const sel = document.getElementById(id);
+          const current = sel.value;
+          sel.innerHTML = '';
+          data.channels.forEach(ch => {
+            const opt = document.createElement('option');
+            opt.value = ch.id;
+            opt.textContent = `#${ch.name}`;
+            if (ch.name === 'concessions' && !current) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          if (current) sel.value = current;
+        });
+        loadFeed();
+      } catch (e) {}
+    }
+
+    function syncChannel(val) {
+      document.getElementById('channelSelect').value = val;
+      loadFeed();
+    }
+
+    async function loadFeed() {
+      const channelId = document.getElementById('channelSelect').value;
+      if (!channelId) return;
+      const res = await apiFetch(`/api/messages?channel_id=${channelId}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const box = document.getElementById('feedList');
+      if (!data.messages.length) {
+        box.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted)">No recent messages.</div>';
+        return;
+      }
+      box.innerHTML = data.messages.map(m => {
+        const initial = (m.author || '?')[0].toUpperCase();
+        const safe = m.content.replace(/</g, '&lt;');
+        return `
+          <div class="feed-row">
+            <div class="feed-avatar">${initial}</div>
+            <div class="feed-body">
+              <div><strong>${m.author}</strong><span class="feed-time">${m.time}</span></div>
+              <div class="feed-msg">${safe}</div>
+            </div>
+          </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function loadWatchlist() {
+      const res = await apiFetch('/api/watchlist');
+      if (!res.ok) return;
+      const data = await res.json();
+      allMovies = data.movies || [];
+      movieDetails = data.details || {};
+      watchedMovies = data.watched || [];
+      document.getElementById('movieCountPill').textContent = allMovies.length;
+      updateProgressRing();
+      renderMovies(allMovies);
+      renderWatched();
+      syncWatchlistSelects();
+    }
+
+    function syncWatchlistSelects() {
+      const nowSel = document.getElementById('nowShowingSelect');
+      const schedSel = document.getElementById('schedMovieSelect');
+      const revSel = document.getElementById('revMovieSelect');
+      if (nowSel) {
+        nowSel.innerHTML = '<option value="">Choose from Watchlist...</option>' +
+          allMovies.map(m => `<option value="${m.replace(/"/g, '&quot;')}">${m}</option>`).join('');
+      }
+      if (schedSel) {
+        schedSel.innerHTML = allMovies.length
+          ? allMovies.map(m => `<option value="${m.replace(/"/g, '&quot;')}">${m}</option>`).join('')
+          : '<option value="">Add movies to Watchlist first</option>';
+      }
+      if (revSel) {
+        const combined = [...allMovies, ...watchedMovies.map(w => w.title)];
+        const unique = [...new Set(combined)];
+        revSel.innerHTML = '<option value="">Pick a movie from Watchlist / Watched...</option>' +
+          unique.map(m => `<option value="${m.replace(/"/g, '&quot;')}">${m}</option>`).join('');
+      }
+    }
+
+    function updateProgressRing() {
+      const total = allMovies.length + watchedMovies.length;
+      const done = watchedMovies.length;
+      document.getElementById('ringCount').textContent = done;
+      const pct = total > 0 ? (done / total) : 0;
+      const circumference = 188.5;
+      document.getElementById('goalRing').setAttribute('stroke-dashoffset', (circumference * (1 - pct)).toFixed(1));
+      document.getElementById('goalTitle').textContent = done > 0 ? `${done} of ${total} watched!` : 'Ready to watch!';
+
+      const daysDone = new Set(watchedMovies.map(w => w.weekday));
+      document.querySelectorAll('#weekDots .w-dot').forEach(dot => {
+        const d = Number(dot.getAttribute('data-day'));
+        if (daysDone.has(d)) {
+          dot.classList.add('done');
+          dot.textContent = '✓';
+        } else {
+          dot.classList.remove('done');
+          dot.textContent = '';
+        }
+      });
+    }
+
+    function renderWatched() {
+      const sec = document.getElementById('watchedSection');
+      const shelf = document.getElementById('watchedShelf');
+      if (!watchedMovies.length) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      shelf.innerHTML = watchedMovies.slice().reverse().map(w => `
+        <div class="movie-tile" onclick="reviewMovie('${w.title.replace(/'/g, "\\'")}')">
+          <div class="movie-tile-left">
+            <div class="movie-badge" style="background:#dcfce7; color:#16a34a">
+              <jigg-icon name="star" variant="duotone" size="18"></jigg-icon>
+            </div>
+            <div class="movie-title-wrap">
+              <div class="movie-name">${w.title}</div>
+              <div class="movie-sub">Watched ${w.watched_at || ''}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMovies(movies) {
+      const html = movies.map(movie => {
+        const info = movieDetails[movie] || {};
+        const safe = movie.replace(/'/g, "\\'");
+        const thumbHtml = info.poster
+          ? `<img class="movie-thumb" src="${info.poster}" alt="${movie}" loading="lazy" />`
+          : `<div class="movie-badge"><jigg-icon name="camera" variant="duotone" size="18"></jigg-icon></div>`;
+        const sug = info.suggested_by || '';
+        const sugBadge = sug
+          ? `<span class="sug-tag ${sug.toLowerCase() === 'kier' ? 'sug-kier' : 'sug-mish'}">${sug}</span>`
+          : '';
+        const yearTxt = info.year ? `${info.year}` : '';
+        return `
+        <div class="movie-tile" onclick="inspectMovie('${safe}')">
+          <div class="movie-tile-left">
+            ${thumbHtml}
+            <div class="movie-title-wrap">
+              <div class="movie-name" title="${movie}">${movie}</div>
+              <div class="movie-sub">${yearTxt} ${sugBadge}</div>
+            </div>
+          </div>
+          <div class="tile-actions">
+            <button class="tile-btn watch" title="Mark as Watched" onclick="event.stopPropagation(); markWatched('${safe}')">✓</button>
+            <button class="tile-btn del" title="Remove" onclick="event.stopPropagation(); removeMovie('${safe}')">✕</button>
+          </div>
+        </div>`;
+      }).join('') || '<div style="color:var(--text-muted); font-size:0.85rem">No movies found.</div>';
+      document.getElementById('homeMovieShelf').innerHTML = html;
+      document.getElementById('fullMovieShelf').innerHTML = html;
+    }
+
+    function filterMovies() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (!q) return renderMovies(allMovies);
+      renderMovies(allMovies.filter(m => m.toLowerCase().includes(q)));
+    }
+
+    let searchTimer = null;
+    function debouncedMovieSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(searchMovieInfo, 380);
+    }
+
+    async function searchMovieInfo() {
+      const q = document.getElementById('newMovieInput').value.trim();
+      const box = document.getElementById('movieSearchResults');
+      if (q.length < 2) { box.innerHTML = ''; return; }
+      box.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted); padding:6px 0">Searching movie info...</div>';
+      try {
+        const res = await apiFetch(`/api/movie-search?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        const items = data.results || [];
+        if (!items.length) {
+          box.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted); padding:6px 0">No matching movies found.</div>';
+          return;
+        }
+        box.innerHTML = `<div class="movie-search-grid">${items.map(m => {
+          const safeTitle = (m.title || '').replace(/'/g, "\\'");
+          const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(m.title + ' ' + (m.year || '') + ' official trailer')}`;
+          const posterHtml = m.poster
+            ? `<img class="movie-poster" src="${m.poster}" alt="${m.title}" />`
+            : `<div class="movie-poster" style="display:flex;align-items:center;justify-content:center;color:var(--blue)"><jigg-icon name="camera" variant="duotone" size="26"></jigg-icon></div>`;
+          return `
+            <div class="movie-info-card">
+              ${posterHtml}
+              <div class="movie-info-body">
+                <div class="movie-info-title">${m.title}</div>
+                <div class="movie-meta">
+                  <span>${m.year || 'TBA'} • ${m.type || 'movie'}</span>
+                  ${m.imdb_score ? `<span class="score-pill">⭐ ${m.imdb_score}</span>` : ''}
+                  ${(m.genres || []).slice(0, 2).map(g => `<span class="genre-pill">${g}</span>`).join('')}
+                </div>
+                <div class="movie-cast">${m.cast || 'Cast info unavailable'}</div>
+                ${m.description ? `<div class="movie-desc">${m.description}</div>` : ''}
+                <div class="movie-actions">
+                  <button class="chip-btn" onclick="addMovieTitle('${safeTitle}')">+ Add (${selectedSuggester})</button>
+                  <a class="chip-btn" style="text-decoration:none" href="${trailerUrl}" target="_blank">Trailer ↗</a>
+                  <a class="chip-btn" style="text-decoration:none" href="${m.imdb_url}" target="_blank">IMDb ↗</a>
+                </div>
+              </div>
+            </div>`;
+        }).join('')}</div>`;
+      } catch (e) { box.innerHTML = ''; }
+    }
+
+    async function inspectMovie(title) {
+      switchView('watchlist', document.querySelectorAll('.nav-item')[2]);
+      const spot = document.getElementById('movieSpotlight');
+      spot.innerHTML = `<div class="spotlight-box"><div style="font-size:0.85rem; color:var(--text-muted)">Loading info for <strong>${title}</strong>...</div></div>`;
+      try {
+        const cached = movieDetails[title] || {};
+        let m = cached;
+        if (!cached.description || !cached.poster) {
+          const res = await apiFetch(`/api/movie-search?q=${encodeURIComponent(title)}`);
+          const data = await res.json();
+          const hit = (data.results || [])[0] || {};
+          m = Object.assign({}, cached, hit);
+        }
+        const safeTitle = (m.title || title).replace(/'/g, "\\'");
+        const safeOrig = title.replace(/'/g, "\\'");
+        const sug = cached.suggested_by || '';
+        const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent((m.title || title) + ' ' + (m.year || '') + ' official trailer')}`;
+        const posterHtml = m.poster
+          ? `<img class="movie-poster" style="width:82px;height:120px" src="${m.poster}" alt="${m.title || title}" />`
+          : `<div class="movie-poster" style="width:82px;height:120px;display:flex;align-items:center;justify-content:center;color:var(--blue)"><jigg-icon name="camera" variant="duotone" size="28"></jigg-icon></div>`;
+        const runtimeTxt = m.runtime ? ` • ${m.runtime} min` : '';
+        spot.innerHTML = `
+          <div class="spotlight-box">
+            ${posterHtml}
+            <div class="movie-info-body">
+              <div class="movie-info-title" style="font-size:1.05rem">${m.title || title} ${sug ? `<span class="sug-tag ${sug.toLowerCase()==='kier'?'sug-kier':'sug-mish'}">Suggested by ${sug}</span>` : ''}</div>
+              <div class="movie-meta">
+                <span>${m.year || 'TBA'} • ${m.type || 'movie'}${runtimeTxt}</span>
+                ${m.imdb_score ? `<span class="score-pill">⭐ ${m.imdb_score} IMDb</span>` : ''}
+                ${(m.genres || []).slice(0, 3).map(g => `<span class="genre-pill">${g}</span>`).join('')}
+              </div>
+              <div class="movie-cast" style="font-size:0.82rem"><strong>Starring:</strong> ${m.cast || 'N/A'}</div>
+              ${m.description ? `<div class="movie-desc" style="font-size:0.84rem">${m.description}</div>` : ''}
+              <div class="movie-actions">
+                <button class="hero-btn" style="padding:7px 14px; font-size:0.8rem" onclick="document.getElementById('nowShowingInput').value='${safeOrig}'; sendPreset('now_showing')">Now Showing</button>
+                <button class="chip-btn" onclick="markWatched('${safeOrig}')">✓ Mark Watched</button>
+                <button class="chip-btn" onclick="scheduleFromMovie('${safeOrig}')">📅 Schedule Date</button>
+                <a class="chip-btn" style="text-decoration:none" href="${trailerUrl}" target="_blank">▶ Watch Trailer</a>
+                ${m.imdb_url ? `<a class="chip-btn" style="text-decoration:none" href="${m.imdb_url}" target="_blank">IMDb ↗</a>` : ''}
+              </div>
+            </div>
+          </div>`;
+      } catch (e) { spot.innerHTML = ''; }
+    }
+
+    function reviewMovie(title) {
+      document.getElementById('revMovie').value = title;
+      switchView('reviews', document.querySelectorAll('.nav-item')[3]);
+    }
+
+    function insertText(txt) {
+      const ta = document.getElementById('messageInput');
+      ta.value += txt;
+      ta.focus();
+    }
+
+    async function sendMessage() { await sendMessageFrom('messageInput', 'channelSelect'); }
+
+    async function sendMessageFrom(inputId, selectId) {
+      const channelId = document.getElementById(selectId).value;
+      const content = document.getElementById(inputId).value.trim();
+      if (!content) return showToast('Please enter a message first!');
+      const res = await apiFetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ channel_id: channelId, content })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById(inputId).value = '';
+        showToast(`Sent to #${data.channel}!`);
+        loadFeed();
+      } else {
+        showToast(data.error || 'Failed to send.');
+      }
+    }
+
+    async function addMovie() {
+      const input = document.getElementById('newMovieInput');
+      const title = input.value.trim();
+      if (!title) return;
+      await addMovieTitle(title);
+      input.value = '';
+      document.getElementById('movieSearchResults').innerHTML = '';
+    }
+
+    async function addMovieTitle(title) {
+      const sync_discord = document.getElementById('syncDiscordChk').checked;
+      const res = await apiFetch('/api/watchlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, suggested_by: selectedSuggester, sync_discord })
+      });
+      if (res.ok) {
+        loadWatchlist();
+        showToast(`Added "${title}" (by ${selectedSuggester})!`);
+      }
+    }
+
+    async function removeMovie(title) {
+      await apiFetch('/api/watchlist', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+      loadWatchlist();
+      showToast(`Removed "${title}"`);
+    }
+
+    async function markWatched(title) {
+      const res = await apiFetch('/api/watched', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+      if (res.ok) {
+        loadWatchlist();
+        document.getElementById('revMovie').value = title;
+        showToast(`Marked "${title}" as watched!`);
+      }
+    }
+
+    let isSpinning = false;
+    let currentWheelAngle = 0;
+    let wheelTickAudioCtx = null;
+    const WHEEL_COLORS = ['#2563eb', '#f59e0b', '#ec4899', '#10b981', '#8b5cf6', '#06b6d4', '#f97316', '#6366f1'];
+
+    function playWheelTick(freq = 540) {
+      if (!soundEnabled) return;
+      try {
+        if (!wheelTickAudioCtx) wheelTickAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = wheelTickAudioCtx.createOscillator();
+        const gain = wheelTickAudioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, wheelTickAudioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, wheelTickAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, wheelTickAudioCtx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(wheelTickAudioCtx.destination);
+        osc.start();
+        osc.stop(wheelTickAudioCtx.currentTime + 0.05);
+      } catch (e) {}
+    }
+
+    function drawWheel(rotationRad, bulbPhase = 0) {
+      const canvas = document.getElementById('wheelCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const size = 340;
+      if (canvas.width !== size * dpr) {
+        canvas.width = size * dpr;
+        canvas.height = size * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerR = 166;
+      const r = 148;
+      const items = allMovies.length ? allMovies : ['No Movies'];
+      const slice = (Math.PI * 2) / items.length;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // Cinema bezel rim
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.fillStyle = '#182033';
+      ctx.fill();
+
+      // Marquee lights around rim
+      const bulbCount = 18;
+      for (let b = 0; b < bulbCount; b++) {
+        const ba = (b / bulbCount) * Math.PI * 2;
+        const bx = cx + Math.cos(ba) * (outerR - 9);
+        const by = cy + Math.sin(ba) * (outerR - 9);
+        const lit = (b + bulbPhase) % 2 === 0;
+        ctx.beginPath();
+        ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? '#fde047' : '#475569';
+        ctx.fill();
+      }
+
+      // Slices
+      for (let i = 0; i < items.length; i++) {
+        const start = rotationRad + i * slice;
+        const end = start + slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Crisp text label
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0,0,0,0.28)';
+        ctx.shadowBlur = 3;
+        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
+        const label = items[i].length > 17 ? items[i].slice(0, 16) + '…' : items[i];
+        ctx.fillText(label, r - 12, 4);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function spinWheel() {
+      if (!allMovies.length) return showToast('Watchlist is empty!');
+      document.getElementById('wheelModal').classList.add('show');
+      startWheelSpin();
+    }
+
+    function closeWheelModal() {
+      document.getElementById('wheelModal').classList.remove('show');
+    }
+
+    function startWheelSpin() {
+      if (isSpinning || !allMovies.length) return;
+      isSpinning = true;
+      document.getElementById('respinBtn').disabled = true;
+      document.getElementById('wheelResult').classList.remove('show');
+      document.getElementById('wheelStatus').textContent = 'Spinning the wheel...';
+
+      const items = allMovies;
+      const winnerIdx = Math.floor(Math.random() * items.length);
+      const chosen = items[winnerIdx];
+      const slice = (Math.PI * 2) / items.length;
+
+      const targetBase = -Math.PI / 2 - (winnerIdx + 0.5) * slice;
+      const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+      const jitter = (Math.random() - 0.5) * slice * 0.5;
+      const startAngle = currentWheelAngle;
+      const finalAngle = startAngle + extraSpins + ((targetBase - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + jitter;
+
+      const duration = 4000;
+      const startTime = performance.now();
+      let lastSliceIndex = -1;
+      const ptr = document.getElementById('wheelPointer');
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 4);
+        currentWheelAngle = startAngle + (finalAngle - startAngle) * eased;
+
+        const norm = ((-Math.PI / 2 - currentWheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const curIdx = Math.floor(norm / slice);
+        if (curIdx !== lastSliceIndex) {
+          lastSliceIndex = curIdx;
+          playWheelTick(520 + (curIdx % 3) * 45);
+          if (ptr) {
+            ptr.classList.add('tick');
+            setTimeout(() => ptr.classList.remove('tick'), 75);
+          }
+        }
+
+        const bulbPhase = Math.floor(elapsed / 140);
+        drawWheel(currentWheelAngle, bulbPhase);
+
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          document.getElementById('respinBtn').disabled = false;
+          playWheelTick(880);
+          finishWheelSpin(chosen);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    async function finishWheelSpin(chosen) {
+      document.getElementById('wheelStatus').textContent = 'Winner picked & announced in Discord!';
+      const info = movieDetails[chosen] || {};
+      const safeChosen = chosen.replace(/'/g, "\\'");
+      const poster = info.poster
+        ? `<img class="movie-poster" style="width:58px;height:84px" src="${info.poster}" alt="${chosen}" />`
+        : '';
+      const resBox = document.getElementById('wheelResult');
+      resBox.innerHTML = `
+        ${poster}
+        <div style="min-width:0; flex:1">
+          <div style="font-weight:800; font-size:1rem; color:var(--text-main)">🏆 ${chosen}</div>
+          <div style="font-size:0.78rem; color:var(--blue); font-weight:600; margin:2px 0">
+            ${info.year || ''} ${info.imdb_score ? '• ⭐ ' + info.imdb_score + ' IMDb' : ''}
+          </div>
+          ${info.description ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:8px">${info.description.slice(0, 115)}${info.description.length > 115 ? '…' : ''}</div>` : ''}
+          <button class="chip-btn" onclick="document.getElementById('nowShowingInput').value='${safeChosen}'; sendPreset('now_showing')">
+            <jigg-icon name="megaphone" variant="duotone" size="14"></jigg-icon>
+            Announce Now Showing
+          </button>
+        </div>`;
+      resBox.classList.add('show');
+
+      const channelId = document.getElementById('channelSelect').value;
+      const res = await apiFetch('/api/spin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ channel_id: channelId, picked: chosen })
+      });
+      if (res.ok) {
+        showToast(`Picked: ${chosen}!`);
+        loadFeed();
+      }
+    }
+
+    function quickNowShowing() {
+      const title = prompt("Which movie is starting now in Screen 1?", allMovies[0] || "");
+      if (title === null) return;
+      document.getElementById('nowShowingInput').value = title;
+      sendPreset('now_showing');
+    }
+
+    async function sendPreset(type, minutes = 5) {
+      const movie = document.getElementById('nowShowingInput').value.trim();
+      const res = await apiFetch('/api/preset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, movie, minutes })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        if (data.ends_at) intermissionEndsAt = data.ends_at;
+        showToast(data.msg);
+        loadFeed();
+      } else {
+        showToast(data.error || 'Action failed.');
+      }
+    }
+
+    async function postReview() {
+      const movie = document.getElementById('revMovie').value.trim();
+      const reviewer = document.getElementById('revReviewer').value;
+      const rating = document.getElementById('revRating').value.trim();
+      const scene = document.getElementById('revScene').value.trim();
+      const notes = document.getElementById('revNotes').value.trim();
+      if (!movie || !rating) return showToast('Movie and rating are required!');
+      const res = await apiFetch('/api/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ movie, reviewer, rating, scene, notes })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById('revMovie').value = '';
+        document.getElementById('revRating').value = '';
+        document.getElementById('revScene').value = '';
+        document.getElementById('revNotes').value = '';
+        showToast(`Review posted to #${data.channel}!`);
+      } else {
+        showToast(data.error || 'Failed to post review.');
+      }
+    }
+
+    // --- CALENDAR & SCHEDULE ---
+    let scheduleItems = [];
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+    let selectedCalDate = new Date().toISOString().slice(0, 10);
+
+    function scheduleFromMovie(title) {
+      switchView('actions', document.querySelectorAll('.nav-item')[4]);
+      const sel = document.getElementById('schedMovieSelect');
+      if (sel) sel.value = title;
+      document.getElementById('schedDate').value = selectedCalDate;
+    }
+
+    async function loadSchedule() {
+      const res = await apiFetch('/api/schedule');
+      if (!res.ok) return;
+      const data = await res.json();
+      scheduleItems = data.schedule || [];
+      if (!document.getElementById('schedDate').value) {
+        document.getElementById('schedDate').value = selectedCalDate;
+      }
+      renderCalendar();
+      renderScheduleList();
+    }
+
+    function changeCalMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function selectCalDate(dateStr) {
+      selectedCalDate = dateStr;
+      document.getElementById('schedDate').value = dateStr;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      document.getElementById('calMonthLabel').textContent = `${months[calMonth]} ${calYear}`;
+      const grid = document.getElementById('calGrid');
+      const dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const eventDates = new Set(scheduleItems.map(s => s.date));
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += '<div class="cal-day empty"></div>';
+      for (let day = 1; day <= daysInMonth; day++) {
+        const mStr = String(calMonth + 1).padStart(2, '0');
+        const dStr = String(day).padStart(2, '0');
+        const dateStr = `${calYear}-${mStr}-${dStr}`;
+        const classes = ['cal-day'];
+        if (dateStr === todayStr) classes.push('today');
+        if (dateStr === selectedCalDate) classes.push('selected');
+        if (eventDates.has(dateStr)) classes.push('has-event');
+        cells += `<div class="${classes.join(' ')}" onclick="selectCalDate('${dateStr}')">${day}</div>`;
+      }
+      grid.innerHTML = dows + cells;
+    }
+
+    function renderScheduleList() {
+      const box = document.getElementById('schedList');
+      if (!scheduleItems.length) {
+        box.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted)">No movies scheduled yet. Pick a date on the calendar above!</div>';
+        return;
+      }
+      box.innerHTML = scheduleItems.map(s => {
+        const info = movieDetails[s.movie] || {};
+        const poster = info.poster ? `<img class="movie-thumb" src="${info.poster}" alt="${s.movie}" />` : '';
+        const safeMovie = s.movie.replace(/'/g, "\\'");
+        return `
+          <div class="sched-item">
+            <div class="sched-left">
+              <div class="sched-date-badge">${s.date}<br>${s.time}</div>
+              ${poster}
+              <div style="min-width:0">
+                <div class="movie-name">${s.movie}</div>
+                <div class="movie-sub">${s.notes || 'Screen 1 Screening'}</div>
+              </div>
+            </div>
+            <div class="tile-actions">
+              <button class="chip-btn" onclick="document.getElementById('nowShowingInput').value='${safeMovie}'; sendPreset('now_showing')">Now Showing</button>
+              <button class="tile-btn del" title="Remove" onclick="deleteSchedule('${s.id}')">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function scheduleMovie() {
+      const movie = document.getElementById('schedMovieSelect').value.trim();
+      const date = document.getElementById('schedDate').value;
+      const time = document.getElementById('schedTime').value || '21:00';
+      const notes = document.getElementById('schedNotes').value.trim();
+      const post_discord = document.getElementById('schedDiscordChk').checked;
+      if (!movie || !date) return showToast('Pick a movie and date first!');
+
+      const res = await apiFetch('/api/schedule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ movie, date, time, notes, post_discord })
+      });
+      if (res.ok) {
+        document.getElementById('schedNotes').value = '';
+        showToast(`Scheduled "${movie}" for ${date}!`);
+        loadSchedule();
+        loadFeed();
+      } else {
+        showToast('Failed to schedule movie.');
+      }
+    }
+
+    async function deleteSchedule(id) {
+      const res = await apiFetch('/api/schedule', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      if (res.ok) {
+        showToast('Removed scheduled screening.');
+        loadSchedule();
+      }
+    }
+
+    setInterval(() => {
+      const pill = document.getElementById('timerPill');
+      const txt = document.getElementById('timerText');
+      if (intermissionEndsAt > Date.now()) {
+        const diff = Math.ceil((intermissionEndsAt - Date.now()) / 1000);
+        const m = String(Math.floor(diff / 60)).padStart(2, '0');
+        const s = String(diff % 60).padStart(2, '0');
+        txt.textContent = `${m}:${s}`;
+        pill.classList.add('active');
+      } else {
+        pill.classList.remove('active');
+      }
+    }, 1000);
+
+    setInterval(loadFeed, 5000);
+
+    updateGreeting();
+    checkAuthAndInit();
+  </script>
+</body>
+</html>
