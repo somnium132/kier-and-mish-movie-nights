@@ -403,7 +403,10 @@ class handler(BaseHTTPRequestHandler):
             return self._send_json(200, {"ok": True, "movies": movies, "watched": watched})
 
         if path == "/api/spin":
-            ch_id = str(data.get("channel_id", "")).strip()
+            ch_id, ch_name = find_channel_id("roulette-wheel")
+            if not ch_id:
+                ch_id = str(data.get("channel_id", "")).strip()
+                ch_name = "channel"
             movies = store_get("watchlist", "watchlist.json", [])
             if not movies:
                 return self._send_json(400, {"error": "Watchlist is empty!"})
@@ -433,7 +436,7 @@ class handler(BaseHTTPRequestHandler):
                     discord_req("POST", f"/channels/{ch_id}/messages", {
                         "content": f"🎉 **THE WHEEL HAS SPOKEN!** 🎬🍿\nTonight's Pick: **{chosen}**\nGrab your popcorn and hop into 🔊 **Screen 1**! ✨"
                     })
-            return self._send_json(200, {"ok": True, "picked": chosen})
+            return self._send_json(200, {"ok": True, "picked": chosen, "channel": ch_name})
 
         if path == "/api/preset":
             preset_type = data.get("type")

@@ -465,7 +465,10 @@ async def handle_spin(request):
         return web.json_response({"error": "Watchlist is empty!"}, status=400)
     requested = data.get("picked", "").strip()
     chosen = requested if requested in watchlist else random.choice(watchlist)
-    channel = client.get_channel(channel_id)
+    guild = client.get_guild(GUILD_ID)
+    channel = discord.utils.get(guild.text_channels, name="roulette-wheel") if guild else None
+    if not channel:
+        channel = client.get_channel(channel_id)
     if channel:
         meta_entry = load_meta().get(chosen.lower(), {})
         if meta_entry.get("poster") or meta_entry.get("description"):

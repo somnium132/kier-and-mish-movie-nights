@@ -2226,7 +2226,7 @@
         body: JSON.stringify({ channel_id: channelId, picked: chosen })
       });
       if (res.ok) {
-        showToast(`Picked: ${chosen}`);
+        showToast(`Picked: ${chosen} → #roulette-wheel`);
         loadFeed();
       }
     }
