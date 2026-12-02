@@ -246,135 +246,228 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
-    .search-box { flex: 1; max-width: 360px; position: relative; }
+    .search-box { flex: 1; max-width: 340px; min-width: 210px; position: relative; }
     .search-box input {
       width: 100%;
+      height: 38px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 9px 16px 9px 38px;
+      padding: 0 16px 0 38px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-main);
       outline: none;
       box-shadow: var(--shadow-xs);
-      transition: border-color 140ms ease, box-shadow 140ms ease;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
     }
-    .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); display: flex; }
-    .stats-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-box input::placeholder { color: var(--text-muted); opacity: 0.85; }
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      display: flex;
+      pointer-events: none;
+    }
+    .stats-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      height: 34px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 0 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.005em;
+      font-variant-numeric: tabular-nums;
       color: var(--text-main);
       box-shadow: var(--shadow-xs);
-      transition: transform 90ms ease-out, border-color 140ms ease;
+      white-space: nowrap;
+      transition: transform 90ms ease-out, border-color 140ms ease, background-color 140ms ease;
     }
     .timer-pill {
       background: var(--accent-soft);
       border-color: var(--border-strong);
-      color: var(--accent);
+      color: var(--accent-text);
       display: none;
     }
     .timer-pill.active { display: inline-flex; }
     .pill-btn { cursor: pointer; font-family: inherit; }
-    .pill-btn:hover { border-color: var(--accent); }
+    .pill-btn:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.muted { color: var(--text-muted); opacity: 0.78; }
 
-    /* HERO BANNER (Toned-down subtle studio wash) */
+    /* HERO BANNER (Cozy Cinema Studio) */
     .hero {
-      background: radial-gradient(circle at 88% 24%, var(--hero-glow) 0%, transparent 56%), var(--bg-surface);
+      background:
+        radial-gradient(circle at 84% 50%, var(--hero-glow) 0%, transparent 52%),
+        radial-gradient(circle at 12% 0%, rgba(255, 214, 10, 0.06) 0%, transparent 45%),
+        var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 28px;
+      border-radius: 24px;
+      padding: 28px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
       position: relative;
       overflow: hidden;
       margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-      min-height: 192px;
+      box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-sm);
+      min-height: 204px;
     }
-    .hero-content { position: relative; z-index: 2; max-width: 62%; }
+    .hero-content { position: relative; z-index: 2; max-width: 64%; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      padding: 5px 12px 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-main);
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-family: inherit;
+      transition: transform 90ms ease-out, border-color 140ms ease, background-color 140ms ease;
+    }
+    .hero-badge:hover { border-color: var(--border-strong); background: var(--bg-elevated); }
+    .hero-badge:active { transform: scale(0.96); }
+    .hero-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.2);
+      flex-shrink: 0;
+    }
     .hero h1 {
       margin: 0 0 8px 0;
-      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-      font-weight: 700;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 750;
       line-height: 1.12;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       color: var(--text-main);
     }
-    .hero h1 .highlight { color: var(--accent-text); }
-    .hero p { margin: 0 0 18px 0; font-size: 0.92rem; color: var(--text-muted); font-weight: 400; }
+    .hero h1 .highlight {
+      color: var(--accent-text);
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0 0 20px 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .hero-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: var(--accent);
       color: var(--accent-fg);
-      border: none;
+      border: 1px solid rgba(0, 0, 0, 0.06);
       border-radius: 999px;
       padding: 10px 20px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      letter-spacing: -0.005em;
       cursor: pointer;
-      box-shadow: var(--shadow-xs);
-      transition: background-color 140ms ease, transform 90ms ease-out;
+      box-shadow: 0 4px 14px rgba(255, 214, 10, 0.22), var(--shadow-xs);
+      transition: background-color 140ms ease, transform 90ms ease-out, box-shadow 160ms ease;
     }
-    .hero-btn:hover { background: var(--accent-hover); }
+    .hero-btn:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 20px rgba(255, 214, 10, 0.32), var(--shadow-sm);
+    }
     .hero-btn:active { transform: scale(0.965); }
-
-    .hero-badge {
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--text-main);
-      box-shadow: var(--shadow-xs);
-      z-index: 3;
-      cursor: pointer;
-      border: 1px solid var(--border);
+    .hero-btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: transform 90ms ease-out;
+      background: var(--bg-glass);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background-color 140ms ease, border-color 140ms ease, transform 90ms ease-out;
     }
-    .hero-badge:active { transform: scale(0.96); }
+    .hero-btn-secondary:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+    .hero-btn-secondary:active { transform: scale(0.965); }
 
-    .hero-mascot {
+    .hero-stage {
       position: relative;
       z-index: 2;
-      width: 146px;
-      height: 146px;
+      width: 168px;
+      height: 168px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 120ms ease-out;
-      cursor: pointer;
     }
-    .hero-mascot:active { transform: scale(0.94); }
+    .hero-stage::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+    .hero-mascot {
+      position: relative;
+      z-index: 2;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: nailongFloat 4.4s ease-in-out infinite;
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.22));
+    }
+    .hero-mascot:hover { transform: translateY(-3px) scale(1.04) rotate(-2deg); }
+    .hero-mascot:active { transform: scale(0.92) rotate(3deg); }
+    @keyframes nailongFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
 
     .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 11px 0; }
     .section-header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
@@ -855,10 +948,10 @@
       .right-panel { grid-column: 1; padding: 12px 14px 24px 14px; }
       .topbar { gap: 10px; margin-bottom: 14px; }
       .search-box { max-width: 100%; min-width: 100%; }
-      .hero { padding: 18px; min-height: auto; flex-direction: column; align-items: flex-start; gap: 10px; }
-      .hero-badge { position: static; margin-bottom: 2px; }
+      .hero { padding: 20px; min-height: auto; flex-direction: column; align-items: flex-start; gap: 14px; }
+      .hero-badge { margin-bottom: 10px; }
       .hero-content { max-width: 100%; }
-      .hero-mascot { display: none; }
+      .hero-stage { display: none; }
       .announce-grid { grid-template-columns: 1fr; }
       .composer-row { flex-direction: column; align-items: stretch; }
       .composer-row .hero-btn { justify-content: center; }
@@ -1000,37 +1093,84 @@
       <!-- VIEW: HOME -->
       <section id="view-home" class="view-section active">
         <div class="hero">
-          <button class="hero-badge" onclick="switchView('actions', document.querySelectorAll('.nav-item')[3])">
-            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--accent)"></jigg-icon>
-            Screen 1 Ready &rsaquo;
-          </button>
           <div class="hero-content">
+            <button class="hero-badge" onclick="switchView('actions', document.querySelectorAll('.nav-item')[3])">
+              <span class="hero-live-dot" aria-hidden="true"></span>
+              <span>Screen 1 Ready</span>
+              <span style="color:var(--text-muted); font-weight:500;">&rsaquo;</span>
+            </button>
             <h1 id="greetingHeading">Good afternoon,<br><span class="highlight">mishii and kier!</span></h1>
             <p>One movie closer to your next cozy night together.</p>
-            <button class="hero-btn" onclick="spinWheel(this)">
-              <jigg-icon name="confetti" variant="solid" size="17" animate="hover" sound></jigg-icon>
-              Spin the Wheel &rarr;
-            </button>
+            <div class="hero-actions">
+              <button class="hero-btn" onclick="spinWheel(this)">
+                <jigg-icon name="confetti" variant="solid" size="17" animate="hover" sound></jigg-icon>
+                Spin the Wheel &rarr;
+              </button>
+              <button class="hero-btn-secondary" onclick="const el = document.getElementById('movieInput'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => el.focus(), 220); }">
+                <jigg-icon name="plus" variant="outline" size="15" animate="hover"></jigg-icon>
+                Add Movie
+              </button>
+            </div>
           </div>
-          <div class="hero-mascot" title="Boop Nailong!" onclick="playSnapHaptic()">
-            <svg viewBox="0 0 160 160" width="142" height="142" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="80" cy="146" rx="44" ry="8" fill="rgba(0,0,0,0.08)"/>
-              <path d="M44 98 C34 115, 42 138, 80 138 C118 138, 126 115, 116 98 Z" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/>
-              <ellipse cx="80" cy="112" rx="22" ry="18" fill="#fff3bf"/>
-              <circle cx="80" cy="64" r="38" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/>
-              <circle cx="65" cy="60" r="6" fill="#1d1d1f"/>
-              <circle cx="95" cy="60" r="6" fill="#1d1d1f"/>
-              <circle cx="67" cy="58" r="2" fill="#fff"/>
-              <circle cx="97" cy="58" r="2" fill="#fff"/>
-              <ellipse cx="56" cy="70" rx="6" ry="3.5" fill="#ff8787" opacity="0.6"/>
-              <ellipse cx="104" cy="70" rx="6" ry="3.5" fill="#ff8787" opacity="0.6"/>
-              <path d="M72 74 Q80 82 88 74" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
-              <path d="M114 96 Q138 78 130 62" fill="none" stroke="#ffd43b" stroke-width="14" stroke-linecap="round"/>
-              <rect x="26" y="96" width="22" height="26" rx="4" fill="#ff6b6b" stroke="#fff" stroke-width="1.5"/>
-              <circle cx="32" cy="94" r="5" fill="#fff9db"/>
-              <circle cx="40" cy="92" r="5" fill="#fff9db"/>
-              <circle cx="36" cy="96" r="4" fill="#fff3bf"/>
-            </svg>
+          <div class="hero-stage">
+            <div class="hero-mascot" title="Boop Nailong!" onclick="playSnapHaptic()">
+              <svg viewBox="0 0 160 160" width="144" height="144" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="nailongBody" cx="42%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFE873"/>
+                    <stop offset="68%" stop-color="#FFD43B"/>
+                    <stop offset="100%" stop-color="#F59F00"/>
+                  </radialGradient>
+                  <radialGradient id="nailongHead" cx="40%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#FFEC8B"/>
+                    <stop offset="65%" stop-color="#FFD43B"/>
+                    <stop offset="100%" stop-color="#F59F00"/>
+                  </radialGradient>
+                  <linearGradient id="popcornCup" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FF6B6B"/>
+                    <stop offset="50%" stop-color="#FA5252"/>
+                    <stop offset="100%" stop-color="#E03131"/>
+                  </linearGradient>
+                </defs>
+                <!-- Soft ground shadow -->
+                <ellipse cx="80" cy="146" rx="44" ry="7" fill="rgba(0,0,0,0.16)"/>
+                <!-- Cute tail -->
+                <path d="M112 124 Q136 126 142 114 Q130 112 118 115 Z" fill="#F59F00"/>
+                <!-- Little horn nubs -->
+                <path d="M56 32 Q60 18 68 28 Z" fill="#FFD43B" stroke="#E67700" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M92 28 Q100 18 104 32 Z" fill="#FFD43B" stroke="#E67700" stroke-width="1.5" stroke-linejoin="round"/>
+                <!-- Body -->
+                <path d="M44 96 C32 116, 40 139, 80 139 C120 139, 128 116, 116 96 Z" fill="url(#nailongBody)" stroke="#E67700" stroke-width="1.8"/>
+                <!-- Cream belly -->
+                <ellipse cx="80" cy="114" rx="22" ry="18" fill="#FFF6D6"/>
+                <!-- Waving arm -->
+                <path d="M114 96 Q137 78 130 62" fill="none" stroke="#FFD43B" stroke-width="13" stroke-linecap="round"/>
+                <path d="M114 96 Q137 78 130 62" fill="none" stroke="#FFE873" stroke-width="6" stroke-linecap="round"/>
+                <!-- Head -->
+                <circle cx="80" cy="64" r="38" fill="url(#nailongHead)" stroke="#E67700" stroke-width="1.8"/>
+                <!-- Eyes with sparkle -->
+                <circle cx="65" cy="60" r="6" fill="#1D1D1F"/>
+                <circle cx="95" cy="60" r="6" fill="#1D1D1F"/>
+                <circle cx="67" cy="57.8" r="2.2" fill="#FFFFFF"/>
+                <circle cx="97" cy="57.8" r="2.2" fill="#FFFFFF"/>
+                <circle cx="63.5" cy="62" r="1" fill="rgba(255,255,255,0.65)"/>
+                <circle cx="93.5" cy="62" r="1" fill="rgba(255,255,255,0.65)"/>
+                <!-- Rosy cheeks -->
+                <ellipse cx="55.5" cy="70" rx="6.5" ry="3.8" fill="#FF8787" opacity="0.65"/>
+                <ellipse cx="104.5" cy="70" rx="6.5" ry="3.8" fill="#FF8787" opacity="0.65"/>
+                <!-- Happy smile -->
+                <path d="M72 73 Q80 82 88 73" fill="none" stroke="#D9480F" stroke-width="3" stroke-linecap="round"/>
+                <!-- Popcorn bucket -->
+                <rect x="24" y="96" width="24" height="27" rx="5" fill="url(#popcornCup)" stroke="#FFF5F5" stroke-width="1.5"/>
+                <line x1="31" y1="98" x2="31" y2="121" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="41" y1="98" x2="41" y2="121" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Popcorn kernels -->
+                <circle cx="30" cy="94" r="5.2" fill="#FFF9DB"/>
+                <circle cx="38" cy="91" r="5.5" fill="#FFF9DB"/>
+                <circle cx="43" cy="95" r="4.5" fill="#FFF3BF"/>
+                <circle cx="35" cy="96" r="4.2" fill="#FFE8A1"/>
+              </svg>
+            </div>
           </div>
         </div>
 
