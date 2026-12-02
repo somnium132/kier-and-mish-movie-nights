@@ -722,7 +722,7 @@
       pointer-events: none;
       transition: opacity 0.2s, transform 0.25s var(--spring);
       transform: translateY(8px);
-      z-index: 999;
+      z-index: 3000;
     }
     .toast-bar.show { opacity: 1; transform: translateY(0); }
 
@@ -749,6 +749,7 @@
       <h3 style="margin:0 0 6px 0">Nailong Theater Lock</h3>
       <p style="font-size:0.82rem; color:var(--text-muted); margin:0 0 14px 0">Enter the shared passcode to control Nailong.</p>
       <input type="password" id="passcodeInput" class="form-input" placeholder="Passcode..." onkeydown="if(event.key==='Enter') submitPasscode()" />
+      <div id="authError" style="color:var(--red); font-size:0.8rem; font-weight:600; min-height:18px; margin-bottom:8px"></div>
       <button class="btn-pill" onclick="submitPasscode()">Unlock</button>
     </div>
   </div>
@@ -1267,11 +1268,13 @@
       });
       if (res.ok) {
         localStorage.setItem('nailong_passcode', code);
+        document.getElementById('authError').textContent = '';
         document.getElementById('authOverlay').classList.remove('show');
         loadStatus();
         loadWatchlist();
         loadSchedule();
       } else {
+        document.getElementById('authError').textContent = 'Wrong passcode! Please try again.';
         showToast('Wrong passcode!');
       }
     }

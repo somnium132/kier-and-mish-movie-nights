@@ -240,15 +240,19 @@ class handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length).decode("utf-8")
         return json.loads(raw) if raw else {}
 
+    def _parse_req(self):
+        parsed = urllib.parse.urlparse(self.path)
+        qs = urllib.parse.parse_qs(parsed.query)
+        path = (qs.get("__path") or [parsed.path])[0]
+        return path, qs
+
     def _check_auth(self, path):
         if not WEB_PASSCODE or path == "/api/auth":
             return True
         return self.headers.get("X-Passcode", "").strip() == WEB_PASSCODE
 
     def do_GET(self):
-        parsed = urllib.parse.urlparse(self.path)
-        path = parsed.path
-        qs = urllib.parse.parse_qs(parsed.query)
+        path, qs = self._parse_req()
 
         if not self._check_auth(path):
             return self._send_json(401, {"error": "Unauthorized"})
@@ -318,7 +322,7 @@ class handler(BaseHTTPRequestHandler):
         return self._send_json(404, {"error": "Not found"})
 
     def do_POST(self):
-        path = urllib.parse.urlparse(self.path).path
+        path, _ = self._parse_req()
         if not self._check_auth(path):
             return self._send_json(401, {"error": "Unauthorized"})
 
@@ -552,7 +556,7 @@ class handler(BaseHTTPRequestHandler):
         return self._send_json(404, {"error": "Not found"})
 
     def do_DELETE(self):
-        path = urllib.parse.urlparse(self.path).path
+        path, _ = self._parse_req()
         if not self._check_auth(path):
             return self._send_json(401, {"error": "Unauthorized"})
         data = self._read_json()
