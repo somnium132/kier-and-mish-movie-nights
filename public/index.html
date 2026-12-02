@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1066,8 +1066,8 @@
             <span id="timerText">05:00</span>
           </div>
           <button class="stat-pill pill-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Day / Cinema Night mode">
-            <jigg-icon name="weather-moon" variant="duotone" size="16" animate="hover" sound></jigg-icon>
-            <span id="themeLabel">Night</span>
+            <jigg-icon name="lightbulb" variant="duotone" size="16" animate="hover" sound></jigg-icon>
+            <span id="themeLabel">Day</span>
           </button>
           <button class="stat-pill pill-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Jiggicons sound">
             <jigg-icon name="headphones" variant="duotone" size="16" animate="hover" sound></jigg-icon>
@@ -1481,7 +1481,7 @@
     // --- Theme Toggle (Day / Cinema Night) ---
     function initTheme() {
       const saved = localStorage.getItem('nailong_theme');
-      const isDark = saved === 'dark';
+      const isDark = saved !== 'light';
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       updateThemeLabel(isDark);
     }
