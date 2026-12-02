@@ -330,34 +330,34 @@
     .hero-mascot {
       position: relative;
       z-index: 2;
-      width: 152px;
-      height: 152px;
+      width: 186px;
+      height: 186px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       cursor: pointer;
       transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.14));
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.16));
     }
-    .hero-mascot svg {
-      transform-origin: 50% 90%;
-      animation: mascotBreathe 3.2s ease-in-out infinite;
+    .hero-mascot-svg {
+      transform-origin: 50% 88%;
+      animation: mascotBreathe 2.4s ease-in-out infinite;
     }
     .hero-mascot:hover { transform: scale(1.06) rotate(-2deg); }
     .hero-mascot:active { transform: scale(0.94, 0.9); }
     .hero-mascot .mascot-eye {
       transform-box: fill-box;
       transform-origin: center;
-      animation: mascotBlink 4.6s ease-in-out infinite;
+      animation: mascotBlink 3.6s ease-in-out infinite;
     }
     @keyframes mascotBreathe {
-      0%, 100% { transform: translateY(0) scale(1, 1); }
-      50% { transform: translateY(-4px) scale(0.985, 1.03); }
+      0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1.01, 0.99); }
+      50% { transform: translateY(-8px) rotate(2deg) scale(0.985, 1.03); }
     }
     @keyframes mascotBlink {
-      0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); }
-      46%, 96% { transform: scaleY(0.08); }
+      0%, 42%, 48%, 92%, 98%, 100% { transform: scaleY(1); }
+      45%, 95% { transform: scaleY(0.06); }
     }
     .hero-badge {
       display: inline-flex;
@@ -954,7 +954,7 @@
 
     /* ACCESSIBILITY SIGNALS */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *:not(.hero-mascot-svg):not(.mascot-eye), *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
       }
@@ -1103,7 +1103,7 @@
             </div>
           </div>
           <div class="hero-mascot" title="Boop Nailong!" onclick="playSnapHaptic()">
-            <svg viewBox="80 55 810 830" width="152" height="152" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <svg class="hero-mascot-svg" viewBox="80 55 810 830" width="182" height="182" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
               <defs>
                 <linearGradient id="mascotBellyGrad" x1="513.763" y1="508.383" x2="513.763" y2="834.823" gradientUnits="userSpaceOnUse">
                   <stop stop-color="#F7E2BB"/>
