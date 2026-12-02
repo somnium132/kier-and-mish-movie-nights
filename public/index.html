@@ -311,62 +311,21 @@
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.muted { color: var(--text-muted); opacity: 0.78; }
 
-    /* HERO BANNER (Cozy Cinema Studio + Glossy Corner Glow) */
+    /* HERO BANNER */
     .hero {
-      background:
-        radial-gradient(circle at 96% 4%, rgba(255, 232, 133, 0.34) 0%, rgba(255, 214, 10, 0.14) 24%, transparent 56%),
-        radial-gradient(circle at 84% 55%, var(--hero-glow) 0%, transparent 52%),
-        radial-gradient(circle at 4% 4%, rgba(255, 245, 200, 0.12) 0%, transparent 34%),
-        var(--bg-surface);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 28px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
       position: relative;
       overflow: hidden;
       margin-bottom: 22px;
-      box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow-sm);
-      min-height: 204px;
+      box-shadow: var(--shadow-sm);
     }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -54px;
-      right: -54px;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 250, 224, 0.42) 0%, rgba(255, 214, 10, 0.24) 36%, transparent 70%);
-      filter: blur(18px);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.5px;
-      background:
-        radial-gradient(220px circle at 100% 0%, rgba(255, 252, 235, 0.72), rgba(255, 214, 10, 0.28) 42%, transparent 72%),
-        radial-gradient(150px circle at 0% 0%, rgba(255, 255, 255, 0.22), transparent 65%);
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 3;
-    }
-    [data-theme="dark"] .hero {
-      background:
-        radial-gradient(circle at 96% 4%, rgba(255, 240, 168, 0.26) 0%, rgba(255, 214, 10, 0.13) 26%, transparent 58%),
-        radial-gradient(circle at 84% 55%, var(--hero-glow) 0%, transparent 52%),
-        radial-gradient(circle at 4% 4%, rgba(255, 255, 255, 0.06) 0%, transparent 32%),
-        var(--bg-surface);
-    }
-    .hero-content { position: relative; z-index: 2; max-width: 64%; }
+    .hero-content { position: relative; z-index: 2; max-width: 100%; }
     .hero-badge {
       display: inline-flex;
       align-items: center;
@@ -466,22 +425,6 @@
       border-color: var(--border-strong);
     }
     .hero-btn-secondary:active { transform: scale(0.965); }
-
-    .hero-mascot {
-      position: absolute;
-      right: 26px;
-      bottom: -4px;
-      z-index: 2;
-      width: 210px;
-      height: 168px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 140ms ease-out;
-      filter: drop-shadow(0 -4px 18px rgba(255, 214, 10, 0.16));
-    }
-    .hero-mascot:active { transform: scale(0.96); }
 
     .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 11px 0; }
     .section-header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
@@ -1125,18 +1068,6 @@
                 Add Movie
               </button>
             </div>
-          </div>
-          <div class="hero-mascot" title="Boop Nailong!" onclick="playSnapHaptic()">
-            <svg viewBox="200 260 920 825" width="210" height="168" xmlns="http://www.w3.org/2000/svg" style="display:block;">
-              <!-- Cute accent marks -->
-              <path d="M306.151 329.487C308.12 329.394 310.655 329.463 312.676 329.457C316.661 332.308 320.15 335.467 323.454 339.12C346.827 365.032 368.157 392.953 388.531 421.267C394.63 429.745 398.998 433.945 398.637 444.642C392.657 453.628 370.326 474.689 359.52 479.33C355.454 481.076 350.906 478.587 347.262 476.71C339.642 470.355 331.475 464.544 323.783 458.222C310.481 447.289 254.366 400.135 250.72 386.866C249.31 381.736 251.473 376.059 253.99 371.633C264.116 353.83 286.296 334.907 306.151 329.487Z" fill="#FFE066"/>
-              <path d="M448.213 286.284C455.861 285.197 467.374 287.002 474.727 289.806C482.164 299.723 483.776 318.923 485.605 331.283C487.912 346.142 489.902 361.049 491.574 375.993C492.221 382.27 492.572 393.1 494.007 398.77C493.51 400.393 492.499 403.675 491.465 404.904C484.62 413.036 457.33 416.715 446.691 418.799C444.619 417.865 442.116 416.934 440.291 415.58C432.604 409.879 402.307 323.019 401.196 309.845C400.872 305.998 402.484 301.488 405.139 298.683C413.061 290.311 437.269 286.769 448.213 286.284Z" fill="#FFE066"/>
-              <!-- Peeking Nailong head -->
-              <path d="M223.4 1085L223.4 1031.07C228.85 1017.19 246.69 995.69 259.03 986.91C258.21 980.72 256.98 974.59 256.18 968.44C237.69 827.09 275.09 678.31 384.5 581.28C477.82 498.53 602.45 456.74 726.46 454.97C813.55 453.36 907.88 471.45 978.59 525.13C1029.71 563.94 1066 616.77 1094.08 673.74C1097.1 679.89 1096.18 679.22 1097.04 685.32L1097.32 688.68C1098.6 698.84 1098.37 707.09 1098.46 717.16L1098.51 761.4C1098.52 782.29 1099.58 815.06 1097.16 835.3C1097.11 853.67 1098.57 871.34 1097.29 889.65C1094.2 933 1077 974 1049 1008L1049 1085Z" fill="#FFE066"/>
-              <!-- Eyes -->
-              <path d="M878.18 715.888C956.463 711.229 996.654 883.39 907.123 902.996C904.545 903.56 901.845 903.982 899.243 904.429C865.168 904.564 846.077 885.656 833.751 854.796C821.076 823.072 816.398 784.191 829.612 751.904C836.549 734.955 850.718 722.771 868.181 717.633C872.295 716.421 873.471 717.946 878.18 715.888Z" fill="#23241E"/>
-              <path d="M491.352 773.622C490.795 773.671 497.712 774.198 497.68 774.198C544.761 780.297 557.882 846.15 555 884.541C553.288 907.35 544.35 933.71 526.246 948.086C517.687 954.883 504.494 962.212 493.419 962.151C491.355 962.163 491.329 961.931 489.088 962.316C477.022 964.619 457.354 956.046 449.292 947.315C415.647 910.858 416.346 826.985 450.64 791.588C461.274 780.413 475.93 773.947 491.352 773.622Z" fill="#23241E"/>
-            </svg>
           </div>
         </div>
 
