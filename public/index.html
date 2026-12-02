@@ -1663,8 +1663,10 @@
         return;
       }
       sec.style.display = 'block';
-      shelf.innerHTML = watchedMovies.slice().reverse().map(w => `
-        <div class="movie-tile" onclick="reviewMovie('${w.title.replace(/'/g, "\\'")}')">
+      shelf.innerHTML = watchedMovies.slice().reverse().map(w => {
+        const safe = (w.title || '').replace(/'/g, "\\'");
+        return `
+        <div class="movie-tile" onclick="reviewMovie('${safe}')">
           <div class="movie-tile-left">
             <div class="movie-badge" style="background:rgba(22,163,74,0.14); color:var(--green)">
               <jigg-icon name="star" variant="duotone" size="18"></jigg-icon>
@@ -1674,8 +1676,24 @@
               <div class="movie-sub">Watched ${w.watched_at || ''}</div>
             </div>
           </div>
-        </div>
-      `).join('');
+          <div class="tile-actions">
+            <button class="tile-btn del" title="Remove from history" onclick="event.stopPropagation(); removeWatched('${safe}')">✕</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function removeWatched(title) {
+      const res = await apiFetch('/api/watched', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+      if (res.ok) {
+        playSnapHaptic();
+        loadWatchlist();
+        showToast(`Removed "${title}" from history`);
+      }
     }
 
     function renderMovies(movies) {

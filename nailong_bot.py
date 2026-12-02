@@ -450,6 +450,13 @@ async def handle_mark_watched(request):
     save_watched(watched)
     return web.json_response({"ok": True, "movies": watchlist, "watched": watched})
 
+async def handle_delete_watched(request):
+    data = await request.json()
+    title = data.get("title", "").strip()
+    watched = [w for w in load_watched() if w.get("title") != title]
+    save_watched(watched)
+    return web.json_response({"ok": True, "watched": watched})
+
 async def handle_spin(request):
     data = await request.json()
     channel_id = int(data.get("channel_id", 0))
@@ -661,6 +668,7 @@ async def start_web_server():
     app.router.add_post("/api/watchlist", handle_add_watchlist)
     app.router.add_delete("/api/watchlist", handle_delete_watchlist)
     app.router.add_post("/api/watched", handle_mark_watched)
+    app.router.add_delete("/api/watched", handle_delete_watched)
     app.router.add_post("/api/spin", handle_spin)
     app.router.add_post("/api/preset", handle_preset)
     app.router.add_post("/api/review", handle_review)

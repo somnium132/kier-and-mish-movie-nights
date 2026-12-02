@@ -567,6 +567,12 @@ class handler(BaseHTTPRequestHandler):
             store_set("watchlist", "watchlist.json", movies)
             return self._send_json(200, {"ok": True, "movies": movies})
 
+        if path == "/api/watched":
+            title = data.get("title", "").strip()
+            watched = [w for w in store_get("watched", "watched.json", []) if w.get("title") != title]
+            store_set("watched", "watched.json", watched)
+            return self._send_json(200, {"ok": True, "watched": watched})
+
         if path == "/api/schedule":
             item_id = data.get("id", "").strip()
             items = [x for x in store_get("schedule", "schedule.json", []) if x.get("id") != item_id]
