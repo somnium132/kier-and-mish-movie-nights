@@ -439,12 +439,16 @@ async def handle_mark_watched(request):
 
     meta = load_meta()
     suggested_by = meta.get(title.lower(), {}).get("suggested_by", "")
-    watched = load_watched()
+    watched = [w for w in load_watched() if w.get("title", "").lower() != title.lower()]
     now = datetime.datetime.now()
+    watched_at = data.get("watched_at", "").strip() or now.strftime("%Y-%m-%d %H:%M")
+    weekday = data.get("weekday")
+    if weekday is None:
+        weekday = now.weekday()
     watched.append({
         "title": title,
-        "watched_at": now.strftime("%Y-%m-%d %H:%M"),
-        "weekday": now.weekday(),  # 0=Mon .. 6=Sun
+        "watched_at": watched_at,
+        "weekday": int(weekday),  # 0=Mon .. 6=Sun
         "suggested_by": suggested_by
     })
     save_watched(watched)

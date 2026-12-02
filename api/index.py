@@ -391,12 +391,16 @@ class handler(BaseHTTPRequestHandler):
             movies = [m for m in store_get("watchlist", "watchlist.json", []) if m != title]
             store_set("watchlist", "watchlist.json", movies)
             meta = store_get("meta", "watchlist_meta.json", {})
-            watched = store_get("watched", "watched.json", [])
+            watched = [w for w in store_get("watched", "watched.json", []) if w.get("title", "").lower() != title.lower()]
             now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+            watched_at = data.get("watched_at", "").strip() or now.strftime("%Y-%m-%d %H:%M")
+            weekday = data.get("weekday")
+            if weekday is None:
+                weekday = now.weekday()
             watched.append({
                 "title": title,
-                "watched_at": now.strftime("%Y-%m-%d %H:%M"),
-                "weekday": now.weekday(),
+                "watched_at": watched_at,
+                "weekday": int(weekday),
                 "suggested_by": meta.get(title.lower(), {}).get("suggested_by", ""),
             })
             store_set("watched", "watched.json", watched)

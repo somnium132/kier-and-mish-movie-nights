@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "title": "Up",
+    "watched_at": "2026-10-01 21:14",
+    "weekday": 3,
+    "suggested_by": ""
+  },
+  {
+    "title": "How to Lose a Guy in 10 Days",
+    "watched_at": "2026-10-01 00:10",
+    "weekday": 3,
+    "suggested_by": ""
+  },
+  {
+    "title": "ONCE WE WERE US",
+    "watched_at": "2026-11-01 22:40",
+    "weekday": 6,
+    "suggested_by": "Mish"
+  }
+]
