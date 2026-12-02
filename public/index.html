@@ -1321,7 +1321,8 @@
 
     async function loadStatus() {
       try {
-        const res = await fetch('/api/status');
+        const res = await apiFetch('/api/status');
+        if (!res.ok) return;
         const data = await res.json();
         intermissionEndsAt = data.intermission_ends_at || 0;
 
