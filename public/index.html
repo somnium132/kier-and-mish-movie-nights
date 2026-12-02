@@ -1665,19 +1665,18 @@
       sec.style.display = 'block';
       shelf.innerHTML = watchedMovies.slice().reverse().map(w => {
         const safe = (w.title || '').replace(/'/g, "\\'");
+        const info = movieDetails[w.title] || {};
+        const thumbHtml = info.poster
+          ? `<img class="movie-thumb" src="${info.poster}" alt="${w.title}" loading="lazy" />`
+          : `<div class="movie-badge" style="background:rgba(22,163,74,0.14); color:var(--green)"><jigg-icon name="star" variant="duotone" size="18"></jigg-icon></div>`;
         return `
         <div class="movie-tile" onclick="reviewMovie('${safe}')">
           <div class="movie-tile-left">
-            <div class="movie-badge" style="background:rgba(22,163,74,0.14); color:var(--green)">
-              <jigg-icon name="star" variant="duotone" size="18"></jigg-icon>
-            </div>
+            ${thumbHtml}
             <div class="movie-title-wrap">
-              <div class="movie-name">${w.title}</div>
+              <div class="movie-name" title="${w.title}">${w.title}</div>
               <div class="movie-sub">Watched ${w.watched_at || ''}</div>
             </div>
-          </div>
-          <div class="tile-actions">
-            <button class="tile-btn del" title="Remove from history" onclick="event.stopPropagation(); removeWatched('${safe}')">✕</button>
           </div>
         </div>`;
       }).join('');

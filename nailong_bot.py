@@ -361,7 +361,8 @@ async def handle_get_watchlist(request):
     movies = load_watchlist()
     meta = load_meta()
     watched = load_watched()
-    missing = [m for m in movies if not meta.get(m.lower(), {}).get("poster") or not meta.get(m.lower(), {}).get("description")]
+    all_titles = list(dict.fromkeys(movies + [w.get("title", "") for w in watched if w.get("title")]))
+    missing = [m for m in all_titles if not meta.get(m.lower(), {}).get("poster") or not meta.get(m.lower(), {}).get("description")]
     if missing:
         enriched = await asyncio.gather(*(enrich_movie_entry(m, meta.get(m.lower())) for m in missing))
         updated = False
@@ -371,7 +372,7 @@ async def handle_get_watchlist(request):
                 updated = True
         if updated:
             save_meta(meta)
-    details = {m: meta.get(m.lower(), {}) for m in movies}
+    details = {m: meta.get(m.lower(), {}) for m in all_titles}
     return web.json_response({"movies": movies, "details": details, "watched": watched})
 
 async def handle_add_watchlist(request):

@@ -294,8 +294,9 @@ class handler(BaseHTTPRequestHandler):
             movies = store_get("watchlist", "watchlist.json", [])
             meta = store_get("meta", "watchlist_meta.json", {})
             watched = store_get("watched", "watched.json", [])
+            all_titles = list(dict.fromkeys(movies + [w.get("title", "") for w in watched if w.get("title")]))
             updated = False
-            for m in movies:
+            for m in all_titles:
                 if not meta.get(m.lower(), {}).get("poster") or not meta.get(m.lower(), {}).get("description"):
                     entry, changed = enrich_movie_entry(m, meta.get(m.lower()))
                     if changed and entry:
@@ -303,7 +304,7 @@ class handler(BaseHTTPRequestHandler):
                         updated = True
             if updated:
                 store_set("meta", "watchlist_meta.json", meta)
-            details = {m: meta.get(m.lower(), {}) for m in movies}
+            details = {m: meta.get(m.lower(), {}) for m in all_titles}
             return self._send_json(200, {"movies": movies, "details": details, "watched": watched})
 
         if path == "/api/movie-search":
