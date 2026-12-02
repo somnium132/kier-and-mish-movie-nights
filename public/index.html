@@ -974,6 +974,10 @@
         </div>
 
         <div class="stats-pills">
+          <div class="stat-pill" title="Philippine Standard Time (Asia/Manila)">
+            <jigg-icon name="clock" variant="duotone" size="15" style="color:var(--accent-text)"></jigg-icon>
+            <span id="phTimeText">--:-- PHT</span>
+          </div>
           <div class="stat-pill timer-pill" id="timerPill">
             <jigg-icon name="clock" variant="duotone" size="15"></jigg-icon>
             <span id="timerText">05:00</span>
@@ -1642,7 +1646,23 @@
       document.getElementById('goalRing').setAttribute('stroke-dashoffset', (circumference * (1 - pct)).toFixed(1));
       document.getElementById('goalTitle').textContent = done > 0 ? `${done} of ${total} watched` : 'Ready to watch!';
 
-      const daysDone = new Set(watchedMovies.map(w => w.weekday));
+      // Compute current week's Monday..Sunday in PH Time (UTC+8)
+      const nowPh = new Date(Date.now() + 8 * 3600 * 1000);
+      const phDay = (nowPh.getUTCDay() + 6) % 7; // 0=Mon .. 6=Sun
+      const mondayMs = Date.UTC(nowPh.getUTCFullYear(), nowPh.getUTCMonth(), nowPh.getUTCDate() - phDay);
+      const sundayMs = mondayMs + 6 * 86400000;
+
+      const daysDone = new Set();
+      watchedMovies.forEach(w => {
+        const datePart = (w.watched_at || '').slice(0, 10);
+        const m = datePart.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return;
+        const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        if (ms >= mondayMs && ms <= sundayMs) {
+          const wd = (new Date(ms).getUTCDay() + 6) % 7;
+          daysDone.add(wd);
+        }
+      });
       document.querySelectorAll('#weekDots .w-dot').forEach(dot => {
         const d = Number(dot.getAttribute('data-day'));
         if (daysDone.has(d)) {
@@ -2421,7 +2441,24 @@
       }
     }
 
+    function updatePhClock() {
+      const el = document.getElementById('phTimeText');
+      if (!el) return;
+      try {
+        const now = new Date();
+        const str = new Intl.DateTimeFormat('en-PH', {
+          timeZone: 'Asia/Manila',
+          weekday: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(now);
+        el.textContent = `${str} PHT`;
+      } catch (e) {}
+    }
+
     setInterval(() => {
+      updatePhClock();
       const pill = document.getElementById('timerPill');
       const txt = document.getElementById('timerText');
       if (intermissionEndsAt > Date.now()) {
@@ -2438,6 +2475,7 @@
     setInterval(loadFeed, 5000);
 
     initTheme();
+    updatePhClock();
     updateGreeting();
     checkAuthAndInit();
   </script>
