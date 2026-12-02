@@ -4,47 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nailong • Movie Theater Control</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script type="module" src="https://cdn.jsdelivr.net/npm/jiggicons@0.1.3/auto.js"></script>
   <style>
     :root {
-      --bg-app: #fffdf5;
-      --bg-white: #ffffff;
-      --bg-soft-blue: #fff8dc;
-      --bg-active-nav: #fef0b8;
-      --border: #f2e7c3;
-      --border-strong: #e5d08a;
-      --text-main: #231b0b;
-      --text-muted: #786a4c;
-      --blue: #d97706;
-      --blue-hover: #b45309;
-      --gold: #f5b400;
-      --green: #16a34a;
-      --red: #ef4444;
-      --purple: #7c3aed;
-      --amber: #d97706;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --shadow-xs: 0 1px 2px rgba(92, 68, 12, 0.04);
-      --shadow-sm: 0 4px 12px rgba(92, 68, 12, 0.05), 0 1px 2px rgba(92, 68, 12, 0.03);
-      --shadow-md: 0 12px 28px rgba(161, 114, 14, 0.10);
+      color-scheme: light;
+      --bg-canvas: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FAFAFC;
+      --bg-glass: rgba(255, 255, 255, 0.74);
+      --bg-active-nav: rgba(224, 145, 0, 0.12);
+      --border: rgba(0, 0, 0, 0.075);
+      --border-strong: rgba(0, 0, 0, 0.15);
+      --glass-edge: rgba(255, 255, 255, 0.65);
+      --text-main: #1D1D1F;
+      --text-muted: #6E6E73;
+      --accent: #D98200;
+      --accent-hover: #BF7200;
+      --accent-soft: rgba(217, 130, 0, 0.11);
+      --accent-fg: #FFFFFF;
+      --green: #16A34A;
+      --red: #DC2626;
+      --purple: #7C3AED;
+      --amber: #D98200;
+      --hero-glow: rgba(255, 204, 0, 0.16);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0D0F14;
+      --bg-surface: #1C1C1E;
+      --bg-elevated: #242428;
+      --bg-glass: rgba(28, 28, 30, 0.76);
+      --bg-active-nav: rgba(255, 214, 10, 0.15);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --glass-edge: rgba(255, 255, 255, 0.12);
+      --text-main: #F5F5F7;
+      --text-muted: #98989D;
+      --accent: #FFD60A;
+      --accent-hover: #FFE147;
+      --accent-soft: rgba(255, 214, 10, 0.15);
+      --accent-fg: #141208;
+      --green: #30D158;
+      --red: #FF453A;
+      --purple: #BF5AF2;
+      --amber: #FFD60A;
+      --hero-glow: rgba(255, 214, 10, 0.14);
+      --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; }
 
+    html {
+      font: 100%/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-app);
+      background: var(--bg-canvas);
       color: var(--text-main);
       min-height: 100vh;
+      letter-spacing: 0;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 240ms ease, color 240ms ease;
     }
 
     h1, h2, h3, h4 {
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-      letter-spacing: -0.02em;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+      font-optical-sizing: auto;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    button, a, input, select, textarea, .cal-day, .movie-tile {
+      touch-action: manipulation;
     }
 
     jigg-icon { vertical-align: middle; flex-shrink: 0; }
@@ -55,12 +95,19 @@
       min-height: 100vh;
       max-width: 1440px;
       margin: 0 auto;
-      background: var(--bg-app);
+      background: var(--bg-canvas);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), filter 320ms ease;
+      transform-origin: center center;
+    }
+    .app-shell.pushed-back {
+      transform: scale(0.985);
     }
 
-    /* LEFT SIDEBAR */
+    /* LEFT SIDEBAR (Translucent Material) */
     .sidebar {
-      background: var(--bg-white);
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-right: 1px solid var(--border);
       padding: 20px 14px;
       display: flex;
@@ -80,19 +127,19 @@
     .brand-logo {
       width: 40px;
       height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #ffe066 0%, #ffb703 100%);
-      color: #151b2c;
+      border-radius: 12px;
+      background: #FFD60A;
+      color: #1D1D1F;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.28), inset 0 1px 0 rgba(255,255,255,0.5);
-      transition: transform 0.35s var(--spring);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform 140ms ease-out;
       cursor: pointer;
     }
-    .brand-logo:hover { transform: scale(1.06) rotate(-4deg); }
-    .brand-text h2 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.1; }
-    .brand-text span { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; }
+    .brand-logo:active { transform: scale(0.94); }
+    .brand-text h2 { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.15; }
+    .brand-text span { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0.01em; }
 
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-item {
@@ -109,16 +156,20 @@
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-      transition: all 0.25s var(--spring);
+      transition: background-color 140ms ease, color 140ms ease, transform 90ms ease-out;
     }
-    .nav-item:hover { background: #fffbeb; color: var(--text-main); transform: translateX(2px); }
-    .nav-item:active { transform: scale(0.98); }
-    .nav-item.active { background: var(--bg-active-nav); color: var(--blue); border-color: #fde68a; }
+    .nav-item:hover { background: var(--accent-soft); color: var(--text-main); }
+    .nav-item:active { transform: scale(0.97); }
+    .nav-item.active {
+      background: var(--bg-active-nav);
+      color: var(--accent);
+      border-color: var(--border);
+    }
 
     .sidebar-promo {
-      background: linear-gradient(160deg, #fff9db 0%, #fef0b8 100%);
-      border: 1px solid #fde68a;
-      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 16px 14px;
       text-align: center;
       margin-top: 16px;
@@ -128,34 +179,34 @@
       width: 38px;
       height: 38px;
       margin: 0 auto 8px;
-      background: #fff;
-      color: var(--blue);
-      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow-sm);
     }
     .sidebar-promo h4 { margin: 0 0 4px 0; font-size: 0.88rem; font-weight: 700; }
     .sidebar-promo p { margin: 0 0 12px 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+
     .btn-pill {
       width: 100%;
-      background: var(--blue);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-fg);
       border: none;
       border-radius: 999px;
       padding: 9px 14px;
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.28s var(--spring), background 0.15s;
+      transition: background-color 140ms ease, transform 90ms ease-out;
     }
-    .btn-pill:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-pill:hover { background: var(--accent-hover); }
     .btn-pill:active { transform: scale(0.97); }
 
     .profile-card {
@@ -168,19 +219,19 @@
     }
     .profile-left { display: flex; align-items: center; gap: 10px; }
     .avatar {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ffd166, #ff8fab);
+      background: var(--accent);
+      color: var(--accent-fg);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
     }
-    .profile-info strong { display: block; font-size: 0.85rem; line-height: 1.2; }
-    .profile-info span { font-size: 0.73rem; color: var(--text-muted); }
+    .profile-info strong { display: block; font-size: 0.84rem; line-height: 1.2; }
+    .profile-info span { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.01em; }
 
     /* MAIN CENTER */
     .main { padding: 20px 24px; overflow-y: auto; }
@@ -193,53 +244,55 @@
       margin-bottom: 20px;
       flex-wrap: wrap;
     }
-    .search-box { flex: 1; max-width: 380px; position: relative; }
+    .search-box { flex: 1; max-width: 360px; position: relative; }
     .search-box input {
       width: 100%;
-      background: var(--bg-white);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 10px 16px 10px 38px;
+      padding: 9px 16px 9px 38px;
       font-family: inherit;
       font-size: 0.86rem;
       color: var(--text-main);
       outline: none;
       box-shadow: var(--shadow-xs);
+      transition: border-color 140ms ease, box-shadow 140ms ease;
     }
-    .search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1); }
+    .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); display: flex; }
     .stats-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--bg-white);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--text-main);
       box-shadow: var(--shadow-xs);
+      transition: transform 90ms ease-out, border-color 140ms ease;
     }
     .timer-pill {
-      background: #fef3c7;
-      border-color: #fde68a;
-      color: #b45309;
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--accent);
       display: none;
     }
     .timer-pill.active { display: inline-flex; }
-    .sound-toggle { cursor: pointer; transition: transform 0.25s var(--spring), border-color 0.15s; }
-    .sound-toggle:hover { border-color: var(--blue); transform: translateY(-1px); }
-    .sound-toggle.muted { color: var(--text-muted); opacity: 0.78; }
-    .dot-online { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18); }
-    .dot-offline { background: var(--red); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18); }
+    .pill-btn { cursor: pointer; font-family: inherit; }
+    .pill-btn:hover { border-color: var(--accent); }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.muted { color: var(--text-muted); opacity: 0.78; }
 
-    /* HERO BANNER */
+    /* HERO BANNER (Toned-down subtle studio wash) */
     .hero {
-      background: linear-gradient(125deg, #ffe066 0%, #fff0a8 54%, #fff9db 100%);
-      border: 1px solid #fde047;
-      border-radius: 22px;
+      background: radial-gradient(circle at 88% 24%, var(--hero-glow) 0%, transparent 56%), var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       padding: 26px 28px;
       display: flex;
       align-items: center;
@@ -247,19 +300,26 @@
       position: relative;
       overflow: hidden;
       margin-bottom: 22px;
-      box-shadow: var(--shadow-md);
-      min-height: 200px;
+      box-shadow: var(--shadow-sm);
+      min-height: 192px;
     }
     .hero-content { position: relative; z-index: 2; max-width: 62%; }
-    .hero h1 { margin: 0 0 8px 0; font-size: 1.82rem; font-weight: 800; line-height: 1.15; color: #231b0b; }
-    .hero h1 .highlight { color: #b45309; }
-    .hero p { margin: 0 0 18px 0; font-size: 0.92rem; color: #5c4b23; font-weight: 500; }
+    .hero h1 {
+      margin: 0 0 8px 0;
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+    }
+    .hero h1 .highlight { color: var(--accent); }
+    .hero p { margin: 0 0 18px 0; font-size: 0.92rem; color: var(--text-muted); font-weight: 400; }
     .hero-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--blue);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-fg);
       border: none;
       border-radius: 999px;
       padding: 10px 20px;
@@ -267,76 +327,93 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.28);
-      transition: transform 0.3s var(--spring), background 0.15s;
+      box-shadow: var(--shadow-xs);
+      transition: background-color 140ms ease, transform 90ms ease-out;
     }
-    .hero-btn:hover { background: var(--blue-hover); transform: translateY(-2px); }
-    .hero-btn:active { transform: scale(0.97); }
+    .hero-btn:hover { background: var(--accent-hover); }
+    .hero-btn:active { transform: scale(0.965); }
 
     .hero-badge {
       position: absolute;
       top: 16px;
       right: 18px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       color: var(--text-main);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
       z-index: 3;
       cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.8);
+      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 90ms ease-out;
     }
+    .hero-badge:active { transform: scale(0.96); }
 
     .hero-mascot {
       position: relative;
       z-index: 2;
-      width: 152px;
-      height: 152px;
+      width: 146px;
+      height: 146px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.4s var(--spring);
+      transition: transform 120ms ease-out;
       cursor: pointer;
     }
-    .hero-mascot:hover { transform: scale(1.05) rotate(2deg); }
+    .hero-mascot:active { transform: scale(0.94); }
 
     .section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 0 11px 0; }
-    .section-header h3 { margin: 0; font-size: 1.02rem; font-weight: 800; }
-    .section-link { font-size: 0.81rem; font-weight: 700; color: var(--blue); background: none; border: none; cursor: pointer; font-family: inherit; }
+    .section-header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
+    .section-link {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 120ms ease, transform 90ms ease-out;
+    }
+    .section-link:active { transform: scale(0.96); opacity: 0.75; }
 
     /* CARDS */
     .card {
-      background: var(--bg-white);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 20px;
     }
-    .soft-card { background: linear-gradient(135deg, #fffbeb 0%, #fffdf5 100%); border: 1px solid #fde68a; }
+    .soft-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
 
     .composer-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .select-pill {
-      background: var(--bg-white);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 14px;
       font-family: inherit;
-      font-size: 0.83rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       color: var(--text-main);
       outline: none;
       cursor: pointer;
     }
     .chip-btn {
-      background: var(--bg-white);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 6px 12px;
@@ -348,18 +425,19 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: transform 0.25s var(--spring), border-color 0.15s;
+      transition: border-color 140ms ease, color 140ms ease, transform 90ms ease-out;
     }
-    .chip-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
-    .chip-btn.selected-kier { background: #ffedd5; border-color: #ea580c; color: #ea580c; }
-    .chip-btn.selected-mish { background: #ffe4ea; border-color: #e11d48; color: #e11d48; }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .chip-btn:active { transform: scale(0.96); }
+    .chip-btn.selected-kier { background: rgba(234, 88, 12, 0.12); border-color: #ea580c; color: #ea580c; }
+    .chip-btn.selected-mish { background: rgba(225, 29, 72, 0.12); border-color: #e11d48; color: #e11d48; }
 
     .composer-row { display: flex; gap: 12px; align-items: flex-end; }
     .composer-row textarea {
       flex: 1;
-      background: var(--bg-white);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       padding: 12px 14px;
       font-family: inherit;
       font-size: 0.9rem;
@@ -367,37 +445,14 @@
       resize: vertical;
       outline: none;
       color: var(--text-main);
+      transition: border-color 140ms ease;
     }
-
-    /* 4 QUICK SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
-    .skill-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.3s var(--spring), border-color 0.15s, box-shadow 0.2s;
-      text-align: left;
-      font-family: inherit;
-    }
-    .skill-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-    .skill-icon { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ic-purple { background: #f3e8ff; color: var(--purple); }
-    .ic-red { background: #fee2e2; color: var(--red); }
-    .ic-green { background: #dcfce7; color: var(--green); }
-    .ic-amber { background: #fef3c7; color: var(--amber); }
-    .skill-text strong { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
-    .skill-text span { font-size: 0.73rem; color: var(--text-muted); }
+    .composer-row textarea:focus { border-color: var(--accent); }
 
     /* WATCHLIST BENTO SHELF */
-    .movie-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 11px; }
+    .movie-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; }
     .movie-tile {
-      background: var(--bg-white);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 8px 10px;
@@ -407,29 +462,31 @@
       gap: 8px;
       box-shadow: var(--shadow-xs);
       cursor: pointer;
-      transition: transform 0.25s var(--spring), border-color 0.15s, box-shadow 0.2s;
+      transition: border-color 140ms ease, box-shadow 140ms ease, transform 90ms ease-out;
     }
-    .movie-tile:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-sm); }
+    .movie-tile:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .movie-tile:active { transform: scale(0.975); }
     .movie-tile-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .movie-thumb { width: 38px; height: 52px; border-radius: 8px; object-fit: cover; background: #eef3fb; flex-shrink: 0; box-shadow: 0 2px 6px rgba(21, 27, 44, 0.1); }
-    .movie-badge { width: 38px; height: 52px; border-radius: 8px; background: #fff6d6; color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .movie-thumb { width: 38px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--bg-elevated); flex-shrink: 0; box-shadow: var(--shadow-xs); }
+    .movie-badge { width: 38px; height: 52px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .movie-title-wrap { min-width: 0; flex: 1; }
-    .movie-name { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
-    .movie-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .movie-name { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-main); }
+    .movie-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; letter-spacing: 0.01em; }
     .sug-tag {
       font-size: 0.65rem;
-      font-weight: 700;
+      font-weight: 600;
       padding: 1px 6px;
       border-radius: 999px;
       display: inline-block;
     }
-    .sug-kier { background: #ffedd5; color: #ea580c; }
-    .sug-mish { background: #ffe4ea; color: #e11d48; }
+    .sug-kier { background: rgba(234, 88, 12, 0.14); color: #ea580c; }
+    .sug-mish { background: rgba(225, 29, 72, 0.14); color: #e11d48; }
 
     .tile-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
-    .tile-btn { border: none; background: none; color: var(--text-muted); cursor: pointer; font-size: 0.82rem; padding: 4px 6px; border-radius: 6px; }
-    .tile-btn.watch:hover { color: var(--green); background: #dcfce7; }
-    .tile-btn.del:hover { color: var(--red); background: #fee2e2; }
+    .tile-btn { border: none; background: none; color: var(--text-muted); cursor: pointer; font-size: 0.82rem; padding: 4px 6px; border-radius: 6px; transition: transform 90ms ease-out, background-color 120ms ease; }
+    .tile-btn:active { transform: scale(0.9); }
+    .tile-btn.watch:hover { color: var(--green); background: rgba(22, 163, 74, 0.12); }
+    .tile-btn.del:hover { color: var(--red); background: rgba(220, 38, 38, 0.12); }
 
     /* MOVIE INFO CARDS & SEARCH */
     .suggester-bar {
@@ -443,33 +500,34 @@
     }
     .movie-search-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 12px; margin-bottom: 18px; }
     .movie-info-card {
-      background: #fffdf2;
-      border: 1px solid #fde68a;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       display: flex;
       gap: 12px;
       align-items: flex-start;
-      transition: transform 0.25s var(--spring), border-color 0.15s;
+      transition: border-color 140ms ease, transform 90ms ease-out;
     }
-    .movie-info-card:hover { transform: translateY(-2px); border-color: var(--blue); }
-    .movie-poster { width: 58px; height: 84px; border-radius: 9px; object-fit: cover; background: #e6ecf5; flex-shrink: 0; }
+    .movie-info-card:hover { border-color: var(--border-strong); }
+    .movie-poster { width: 58px; height: 84px; border-radius: 9px; object-fit: cover; background: var(--bg-canvas); flex-shrink: 0; }
     .movie-info-body { flex: 1; min-width: 0; }
     .movie-info-title { font-weight: 700; font-size: 0.9rem; color: var(--text-main); margin-bottom: 3px; }
-    .movie-meta { font-size: 0.75rem; color: var(--blue); font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .movie-meta { font-size: 0.75rem; color: var(--accent); font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .movie-cast { font-size: 0.76rem; color: var(--text-muted); line-height: 1.35; margin-bottom: 6px; }
-    .movie-desc { font-size: 0.79rem; color: #364158; line-height: 1.45; margin-bottom: 9px; }
+    .movie-desc { font-size: 0.79rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 9px; }
     .genre-pill {
-      background: #fef3c7;
-      color: var(--blue);
+      background: var(--accent-soft);
+      color: var(--accent);
       padding: 1px 7px;
       border-radius: 999px;
       font-size: 0.68rem;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.01em;
     }
     .score-pill {
-      background: #fef3c7;
-      color: #b45309;
+      background: var(--accent-soft);
+      color: var(--accent);
       padding: 1px 7px;
       border-radius: 999px;
       font-size: 0.68rem;
@@ -478,81 +536,58 @@
     .movie-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* CALENDAR & SCHEDULER */
-    .cal-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
+    .cal-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
     @media (max-width: 820px) { .cal-layout { grid-template-columns: 1fr; } }
     .cal-box {
-      background: #fffdf2;
-      border: 1px solid #fde68a;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
     }
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .cal-head strong { font-size: 0.95rem; }
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-    }
-    .cal-dow {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding-bottom: 4px;
-    }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cal-head strong { font-size: 0.94rem; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-dow { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); padding-bottom: 4px; letter-spacing: 0.01em; }
     .cal-day {
-      background: #fff;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
       min-height: 44px;
       padding: 5px 4px;
       font-size: 0.8rem;
       font-weight: 600;
+      color: var(--text-main);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
       gap: 3px;
-      transition: all 0.15s;
+      transition: border-color 120ms ease, background-color 120ms ease, transform 90ms ease-out;
     }
-    .cal-day:hover { border-color: var(--blue); background: #fffbeb; }
-    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; }
-    .cal-day.today { border-color: #fbbf24; background: #fef3c7; color: #b45309; }
-    .cal-day.selected { border-color: var(--blue); background: var(--blue); color: #fff; }
-    .cal-day.has-event::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #f59e0b;
-    }
-    .cal-day.selected.has-event::after { background: #fde047; }
+    .cal-day:hover { border-color: var(--accent); }
+    .cal-day:active { transform: scale(0.94); }
+    .cal-day.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; }
+    .cal-day.today { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .cal-day.selected { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+    .cal-day.has-event::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .cal-day.selected.has-event::after { background: var(--accent-fg); }
+
     .sched-list { display: flex; flex-direction: column; gap: 9px; margin-top: 16px; }
     .sched-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: #fffdf2;
-      border: 1px solid #fde68a;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 12px;
     }
     .sched-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .sched-date-badge {
-      background: var(--blue);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-fg);
       border-radius: 10px;
       padding: 5px 9px;
       text-align: center;
@@ -563,8 +598,8 @@
     }
     .spotlight-box {
       margin-top: 16px;
-      background: linear-gradient(135deg, #fff9db 0%, #ffffff 100%);
-      border: 1px solid #fde68a;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
       display: flex;
@@ -573,26 +608,26 @@
     }
 
     /* RIGHT SIDEBAR */
-    .right-panel { border-left: 1px solid var(--border); background: var(--bg-app); padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
-    .goal-card { background: var(--bg-white); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .right-panel { border-left: 1px solid var(--border); background: var(--bg-canvas); padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .goal-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); }
     .goal-top { display: flex; align-items: center; gap: 14px; margin: 10px 0 14px 0; }
     .ring-wrap { width: 72px; height: 72px; position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ring-text { position: absolute; text-align: center; font-size: 0.78rem; font-weight: 800; line-height: 1.1; }
+    .ring-text { position: absolute; text-align: center; font-size: 0.78rem; font-weight: 700; line-height: 1.1; }
     .ring-text span { display: block; font-size: 0.62rem; color: var(--text-muted); font-weight: 500; }
     .week-dots { display: flex; justify-content: space-between; text-align: center; font-size: 0.69rem; color: var(--text-muted); font-weight: 500; }
-    .w-dot { width: 22px; height: 22px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; background: #edf2f9; color: var(--text-muted); }
-    .w-dot.done { background: var(--blue); color: #fff; }
+    .w-dot { width: 22px; height: 22px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 0.66rem; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted); }
+    .w-dot.done { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 
     .feed-list { display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; }
-    .feed-row { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 12px; background: #fffdf2; border: 1px solid #f7ecc7; font-size: 0.79rem; }
-    .feed-avatar { width: 26px; height: 26px; border-radius: 50%; background: #ffe066; color: #151b2c; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; flex-shrink: 0; }
+    .feed-row { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 12px; background: var(--bg-elevated); border: 1px solid var(--border); font-size: 0.79rem; }
+    .feed-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
     .feed-body strong { font-size: 0.78rem; color: var(--text-main); }
     .feed-time { font-size: 0.68rem; color: var(--text-muted); margin-left: 4px; }
-    .feed-msg { color: #3c4863; word-break: break-word; margin-top: 2px; }
+    .feed-msg { color: var(--text-muted); word-break: break-word; margin-top: 2px; }
 
     .form-input {
       width: 100%;
-      background: #f7f9fd;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 10px 12px;
@@ -601,70 +636,91 @@
       color: var(--text-main);
       margin-bottom: 10px;
       outline: none;
+      transition: border-color 140ms ease;
     }
-    .form-input:focus { border-color: var(--blue); background: #fff; }
+    .form-input:focus { border-color: var(--accent); background: var(--bg-surface); }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
 
-    /* PASSCODE MODAL */
+    /* MODALS (Spring-driven) */
     .auth-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(6px);
-      display: none;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
       align-items: center;
       justify-content: center;
       z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
     }
-    .auth-overlay.show { display: flex; }
+    .auth-overlay.show { opacity: 1; pointer-events: auto; }
     .auth-box {
-      background: #fff;
-      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
       padding: 26px;
       width: 340px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.22);
+      box-shadow: var(--shadow-md);
+      will-change: transform, opacity;
     }
 
     /* SPINNING ROULETTE WHEEL MODAL */
     .wheel-box {
-      background: #fff;
-      border-radius: 26px;
+      background: var(--bg-surface);
+      border-radius: 24px;
       padding: 0 0 22px 0;
       width: 450px;
       max-width: 94vw;
       text-align: center;
-      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.34);
+      box-shadow: var(--shadow-md);
       position: relative;
       overflow: hidden;
-      border: 1px solid #dbe7fa;
+      border: 1px solid var(--border);
+      will-change: transform, opacity;
+      touch-action: pan-x;
+    }
+    .drag-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 8px auto 0 auto;
     }
     .wheel-header {
-      background: linear-gradient(135deg, #fff3bf 0%, #fffbeb 100%);
-      padding: 16px 22px;
-      border-bottom: 1px solid #fde68a;
+      background: var(--bg-elevated);
+      padding: 12px 22px 14px 22px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      cursor: grab;
     }
+    .wheel-header:active { cursor: grabbing; }
     .wheel-body { padding: 14px 22px 0 22px; }
     .wheel-stage {
       position: relative;
-      width: 340px;
-      height: 340px;
+      width: 330px;
+      height: 330px;
       margin: 12px auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     #wheelCanvas {
-      width: 340px;
-      height: 340px;
+      width: 330px;
+      height: 330px;
       border-radius: 50%;
-      box-shadow: 0 14px 34px rgba(24, 39, 75, 0.18);
+      box-shadow: var(--shadow-md);
+      cursor: grab;
+      touch-action: none;
     }
+    #wheelCanvas:active { cursor: grabbing; }
     .wheel-pointer {
       position: absolute;
       top: -12px;
@@ -672,80 +728,90 @@
       transform: translateX(-50%);
       z-index: 6;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22));
-      transition: transform 0.08s ease;
+      transition: transform 70ms ease-out;
+      pointer-events: none;
     }
     .wheel-pointer.tick { transform: translateX(-50%) rotate(-14deg); }
     .wheel-hub {
       position: absolute;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
-      border: 4px solid #182033;
-      color: var(--blue);
+      background: var(--bg-surface);
+      border: 3px solid var(--accent);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      box-shadow: var(--shadow-sm);
       z-index: 4;
+      pointer-events: none;
     }
     .wheel-result {
       margin-top: 12px;
-      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
-      border: 1px solid #fde68a;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 13px;
       display: none;
       align-items: center;
       gap: 13px;
       text-align: left;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-xs);
     }
-    .wheel-result.show { display: flex; animation: popIn 0.32s var(--spring); }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.94) translateY(6px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    .wheel-result.show { display: flex; }
 
+    /* TOAST WITH UNDO */
     .toast-bar {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #151b2c;
-      color: #fff;
-      padding: 11px 18px;
-      border-radius: 12px;
+      background: var(--text-main);
+      color: var(--bg-surface);
+      padding: 10px 16px;
+      border-radius: 14px;
       font-size: 0.85rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s, transform 0.25s var(--spring);
-      transform: translateY(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: opacity 180ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(10px);
       z-index: 3000;
     }
-    .toast-bar.show { opacity: 1; transform: translateY(0); }
-
-    .announce-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
-      margin-bottom: 14px;
+    .toast-bar.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .toast-undo {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
+    .announce-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; margin-bottom: 14px; }
+
+    /* MOBILE BOTTOM NAV (Translucent Material) */
     .mobile-nav {
       display: none;
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-top: 1px solid var(--glass-edge);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
       z-index: 1200;
       justify-content: space-around;
-      box-shadow: 0 -6px 20px rgba(92, 68, 12, 0.08);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.06);
     }
     .mobile-nav-btn {
       display: flex;
@@ -757,15 +823,15 @@
       color: var(--text-muted);
       font-family: inherit;
       font-size: 0.7rem;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       padding: 6px 12px;
       border-radius: 12px;
       cursor: pointer;
+      transition: transform 90ms ease-out;
     }
-    .mobile-nav-btn.active {
-      background: var(--bg-active-nav);
-      color: var(--blue);
-    }
+    .mobile-nav-btn:active { transform: scale(0.92); }
+    .mobile-nav-btn.active { background: var(--bg-active-nav); color: var(--accent); }
 
     @media (max-width: 1120px) {
       .app-shell { grid-template-columns: 205px 1fr; }
@@ -777,7 +843,7 @@
       }
     }
     @media (max-width: 760px) {
-      .app-shell { grid-template-columns: 1fr; padding-bottom: 72px; }
+      .app-shell { grid-template-columns: 1fr; padding-bottom: 74px; }
       .sidebar { display: none; }
       .mobile-nav { display: flex; }
       .main { padding: 14px 14px 8px 14px; }
@@ -787,7 +853,6 @@
       .hero { padding: 18px; min-height: auto; flex-direction: column; align-items: flex-start; gap: 10px; }
       .hero-badge { position: static; margin-bottom: 2px; }
       .hero-content { max-width: 100%; }
-      .hero h1 { font-size: 1.48rem; }
       .hero-mascot { display: none; }
       .announce-grid { grid-template-columns: 1fr; }
       .composer-row { flex-direction: column; align-items: stretch; }
@@ -796,14 +861,34 @@
       .sched-item { flex-direction: column; align-items: flex-start; }
       .wheel-stage { width: min(310px, 76vw); height: min(310px, 76vw); }
       #wheelCanvas { width: 100%; height: 100%; }
-      .toast-bar { bottom: 82px; right: 14px; left: 14px; text-align: center; }
+      .toast-bar { bottom: 82px; right: 14px; left: 14px; justify-content: space-between; }
+    }
+
+    /* ACCESSIBILITY SIGNALS */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      .app-shell.pushed-back { transform: none !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .sidebar, .mobile-nav, .hero-badge, .auth-overlay {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .sidebar, .mobile-nav, .hero-badge { background: var(--bg-surface) !important; }
+    }
+    @media (prefers-contrast: more) {
+      :root { --border: rgba(0, 0, 0, 0.28); }
+      [data-theme="dark"] { --border: rgba(255, 255, 255, 0.34); }
     }
   </style>
 </head>
 <body>
   <!-- PASSCODE MODAL -->
   <div class="auth-overlay" id="authOverlay">
-    <div class="auth-box">
+    <div class="auth-box" id="authBox">
       <div class="promo-crown" style="margin-bottom:12px">
         <jigg-icon name="lock" variant="duotone" size="22" animate="hover"></jigg-icon>
       </div>
@@ -815,7 +900,7 @@
     </div>
   </div>
 
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar">
       <div>
@@ -853,7 +938,7 @@
             <jigg-icon name="bell" variant="duotone" size="20" animate="hover" sound></jigg-icon>
           </div>
           <h4>Movie Night Pass</h4>
-          <p>Ping Kier &amp; mishii directly into Screen 1 with one tap!</p>
+          <p>Ping Kier &amp; mishii directly into Screen 1 with one tap.</p>
           <button class="btn-pill" onclick="sendPreset('ping_night')">
             <jigg-icon name="send" variant="solid" size="15" animate="hover" sound></jigg-icon>
             Ping Both
@@ -869,7 +954,7 @@
             <span>Screen 1 • VIP</span>
           </div>
         </div>
-        <jigg-icon name="heart" variant="duotone" size="18" style="color:#ef4444" animate="hover" sound></jigg-icon>
+        <jigg-icon name="heart" variant="duotone" size="18" style="color:var(--red)" animate="hover" sound></jigg-icon>
       </div>
     </aside>
 
@@ -888,12 +973,16 @@
             <jigg-icon name="clock" variant="duotone" size="15"></jigg-icon>
             <span id="timerText">05:00</span>
           </div>
-          <button class="stat-pill sound-toggle" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Jiggicons sound">
+          <button class="stat-pill pill-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Day / Cinema Night mode">
+            <jigg-icon name="weather-moon" variant="duotone" size="16" animate="hover" sound></jigg-icon>
+            <span id="themeLabel">Night</span>
+          </button>
+          <button class="stat-pill pill-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Jiggicons sound">
             <jigg-icon name="headphones" variant="duotone" size="16" animate="hover" sound></jigg-icon>
             <span id="soundLabel">Sound On</span>
           </button>
           <div class="stat-pill">
-            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--blue)"></jigg-icon>
+            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--accent)"></jigg-icon>
             <span id="movieCountPill">0</span> Queued
           </div>
         </div>
@@ -903,25 +992,25 @@
       <section id="view-home" class="view-section active">
         <div class="hero">
           <button class="hero-badge" onclick="switchView('actions', document.querySelectorAll('.nav-item')[3])">
-            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--blue)"></jigg-icon>
+            <jigg-icon name="camera" variant="duotone" size="15" style="color:var(--accent)"></jigg-icon>
             Screen 1 Ready &rsaquo;
           </button>
           <div class="hero-content">
             <h1 id="greetingHeading">Good afternoon,<br><span class="highlight">mishii and kier!</span></h1>
             <p>One movie closer to your next cozy night together.</p>
-            <button class="hero-btn" onclick="spinWheel()">
+            <button class="hero-btn" onclick="spinWheel(this)">
               <jigg-icon name="confetti" variant="solid" size="17" animate="hover" sound></jigg-icon>
               Spin the Wheel &rarr;
             </button>
           </div>
-          <div class="hero-mascot" title="Boop Nailong!">
-            <svg viewBox="0 0 160 160" width="148" height="148" xmlns="http://www.w3.org/2000/svg">
-              <ellipse cx="80" cy="146" rx="44" ry="8" fill="rgba(24,119,242,0.14)"/>
+          <div class="hero-mascot" title="Boop Nailong!" onclick="playSnapHaptic()">
+            <svg viewBox="0 0 160 160" width="142" height="142" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="80" cy="146" rx="44" ry="8" fill="rgba(0,0,0,0.08)"/>
               <path d="M44 98 C34 115, 42 138, 80 138 C118 138, 126 115, 116 98 Z" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/>
               <ellipse cx="80" cy="112" rx="22" ry="18" fill="#fff3bf"/>
               <circle cx="80" cy="64" r="38" fill="#ffd43b" stroke="#f59f00" stroke-width="2"/>
-              <circle cx="65" cy="60" r="6" fill="#182033"/>
-              <circle cx="95" cy="60" r="6" fill="#182033"/>
+              <circle cx="65" cy="60" r="6" fill="#1d1d1f"/>
+              <circle cx="95" cy="60" r="6" fill="#1d1d1f"/>
               <circle cx="67" cy="58" r="2" fill="#fff"/>
               <circle cx="97" cy="58" r="2" fill="#fff"/>
               <ellipse cx="56" cy="70" rx="6" ry="3.5" fill="#ff8787" opacity="0.6"/>
@@ -969,7 +1058,7 @@
       <section id="view-watchlist" class="view-section">
         <div class="card">
           <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
-            <jigg-icon name="camera" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+            <jigg-icon name="camera" variant="duotone" size="20" style="color:var(--accent)"></jigg-icon>
             Manage Watchlist
           </h3>
           <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap">
@@ -1064,7 +1153,7 @@
 
         <div class="card">
           <h3 style="margin-top:0; display:flex; align-items:center; gap:8px;">
-            <jigg-icon name="calendar" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+            <jigg-icon name="calendar" variant="duotone" size="20" style="color:var(--accent)"></jigg-icon>
             Movie Showing Calendar
           </h3>
           <div class="cal-layout">
@@ -1121,8 +1210,8 @@
         <div class="goal-top">
           <div class="ring-wrap">
             <svg width="72" height="72" viewBox="0 0 72 72">
-              <circle cx="36" cy="36" r="30" fill="none" stroke="#fef3c7" stroke-width="6"/>
-              <circle id="goalRing" cx="36" cy="36" r="30" fill="none" stroke="#f59e0b" stroke-width="6"
+              <circle cx="36" cy="36" r="30" fill="none" stroke="var(--accent-soft)" stroke-width="6"/>
+              <circle id="goalRing" cx="36" cy="36" r="30" fill="none" stroke="var(--accent)" stroke-width="6"
                       stroke-dasharray="188.5" stroke-dashoffset="188.5" stroke-linecap="round"
                       transform="rotate(-90 36 36)"/>
             </svg>
@@ -1160,8 +1249,8 @@
           <jigg-icon name="gift" variant="duotone" size="20" animate="hover" sound></jigg-icon>
         </div>
         <h4>Can't decide tonight?</h4>
-        <p>Let Nailong spin the roulette wheel and announce it in Discord!</p>
-        <button class="btn-pill" onclick="spinWheel()">
+        <p>Let Nailong spin the roulette wheel and announce it in Discord.</p>
+        <button class="btn-pill" onclick="spinWheel(this)">
           <jigg-icon name="confetti" variant="solid" size="15" animate="hover" sound></jigg-icon>
           Spin Roulette
         </button>
@@ -1170,17 +1259,18 @@
   </div>
 
   <!-- SPINNING ROULETTE MODAL -->
-  <div class="auth-overlay" id="wheelModal" onclick="if(event.target===this && !isSpinning) closeWheelModal()">
-    <div class="wheel-box">
-      <div class="wheel-header">
+  <div class="auth-overlay" id="wheelModal" onclick="if(event.target===this) closeWheelModal()">
+    <div class="wheel-box" id="wheelBox">
+      <div class="drag-handle" id="wheelDragHandle"></div>
+      <div class="wheel-header" id="wheelHeader">
         <div style="text-align:left">
-          <h3 style="margin:0; font-size:1.08rem; display:flex; align-items:center; gap:8px">
-            <jigg-icon name="confetti" variant="duotone" size="20" style="color:var(--blue)"></jigg-icon>
+          <h3 style="margin:0; font-size:1.05rem; display:flex; align-items:center; gap:8px">
+            <jigg-icon name="confetti" variant="duotone" size="20" style="color:var(--accent)"></jigg-icon>
             Movie Roulette Wheel
           </h3>
-          <div id="wheelStatus" style="font-size:0.78rem; color:var(--text-muted); margin-top:2px">Spinning your watchlist...</div>
+          <div id="wheelStatus" style="font-size:0.76rem; color:var(--text-muted); margin-top:2px">Drag &amp; flick the wheel, or tap Spin</div>
         </div>
-        <button class="tile-btn del" onclick="if(!isSpinning) closeWheelModal()">✕</button>
+        <button class="tile-btn del" onclick="closeWheelModal()">✕</button>
       </div>
 
       <div class="wheel-body">
@@ -1191,9 +1281,9 @@
               <circle cx="15" cy="9" r="3.5" fill="#ffffff"/>
             </svg>
           </div>
-          <canvas id="wheelCanvas" width="340" height="340"></canvas>
+          <canvas id="wheelCanvas" width="330" height="330"></canvas>
           <div class="wheel-hub">
-            <jigg-icon name="bot" variant="duotone" size="24" style="color:#f59e0b"></jigg-icon>
+            <jigg-icon name="bot" variant="duotone" size="22" style="color:var(--accent)"></jigg-icon>
           </div>
         </div>
 
@@ -1204,7 +1294,7 @@
             <jigg-icon name="confetti" variant="solid" size="16"></jigg-icon>
             Spin Again
           </button>
-          <button class="chip-btn" style="padding:9px 18px" onclick="if(!isSpinning) closeWheelModal()">Close</button>
+          <button class="chip-btn" style="padding:9px 18px" onclick="closeWheelModal()">Close</button>
         </div>
       </div>
     </div>
@@ -1230,7 +1320,10 @@
     </button>
   </nav>
 
-  <div class="toast-bar" id="toastBar"></div>
+  <div class="toast-bar" id="toastBar">
+    <span id="toastText"></span>
+    <button class="toast-undo" id="toastUndoBtn" style="display:none">Undo</button>
+  </div>
 
   <script>
     let allMovies = [];
@@ -1239,7 +1332,81 @@
     let selectedSuggester = 'Mish';
     let soundEnabled = true;
     let intermissionEndsAt = 0;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function playSnapHaptic() {
+      try { navigator.vibrate?.(8); } catch (e) {}
+    }
+
+    // --- Apple Interruptible Damped Spring Solver ---
+    function animateSpring(state, target, { dampingRatio = 1.0, response = 0.36, onUpdate, onDone } = {}) {
+      if (state.raf) cancelAnimationFrame(state.raf);
+      if (prefersReducedMotion()) {
+        state.value = target;
+        state.velocity = 0;
+        onUpdate?.(target);
+        onDone?.();
+        return;
+      }
+      const omega = (2 * Math.PI) / response;
+      const stiffness = omega * omega;
+      const damping = 2 * dampingRatio * omega;
+      let last = performance.now();
+
+      function step(now) {
+        const dt = Math.min((now - last) / 1000, 0.032);
+        last = now;
+        const disp = state.value - target;
+        const accel = -stiffness * disp - damping * state.velocity;
+        state.velocity += accel * dt;
+        state.value += state.velocity * dt;
+        onUpdate?.(state.value);
+
+        if (Math.abs(disp) < 0.002 && Math.abs(state.velocity) < 0.002) {
+          state.value = target;
+          state.velocity = 0;
+          state.raf = null;
+          onUpdate?.(target);
+          onDone?.();
+          return;
+        }
+        state.raf = requestAnimationFrame(step);
+      }
+      state.raf = requestAnimationFrame(step);
+    }
+
+    function project(initialVelocity, decelerationRate = 0.998) {
+      return (initialVelocity / 1000) * decelerationRate / (1 - decelerationRate);
+    }
+
+    function rubberband(overshoot, dimension, constant = 0.55) {
+      return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+    }
+
+    // --- Theme Toggle (Day / Cinema Night) ---
+    function initTheme() {
+      const saved = localStorage.getItem('nailong_theme');
+      const isDark = saved === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      updateThemeLabel(isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('nailong_theme', isDark ? 'dark' : 'light');
+      updateThemeLabel(isDark);
+      playSnapHaptic();
+    }
+
+    function updateThemeLabel(isDark) {
+      const lbl = document.getElementById('themeLabel');
+      const icon = document.querySelector('#themeToggleBtn jigg-icon');
+      if (lbl) lbl.textContent = isDark ? 'Day' : 'Night';
+      if (icon) icon.setAttribute('name', isDark ? 'lightbulb' : 'weather-moon');
+    }
+
+    // --- Auth & Fetch ---
     function getPasscode() {
       return localStorage.getItem('nailong_passcode') || '';
     }
@@ -1250,9 +1417,27 @@
       if (code) headers['X-Passcode'] = code;
       const res = await fetch(url, Object.assign({}, options, { headers }));
       if (res.status === 401) {
-        document.getElementById('authOverlay').classList.add('show');
+        openAuthModal();
       }
       return res;
+    }
+
+    function openAuthModal() {
+      const overlay = document.getElementById('authOverlay');
+      const box = document.getElementById('authBox');
+      overlay.classList.add('show');
+      document.getElementById('appShell').classList.add('pushed-back');
+      const st = { value: 0.92, velocity: 0 };
+      animateSpring(st, 1, {
+        dampingRatio: 1.0,
+        response: 0.34,
+        onUpdate: v => { box.style.transform = `scale(${v})`; box.style.opacity = Math.min(1, (v - 0.88) / 0.12); }
+      });
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authOverlay').classList.remove('show');
+      document.getElementById('appShell').classList.remove('pushed-back');
     }
 
     async function checkAuthAndInit() {
@@ -1266,7 +1451,7 @@
             body: JSON.stringify({ passcode: getPasscode() })
           });
           if (!check.ok) {
-            document.getElementById('authOverlay').classList.add('show');
+            openAuthModal();
             return;
           }
         }
@@ -1286,7 +1471,8 @@
       if (res.ok) {
         localStorage.setItem('nailong_passcode', code);
         document.getElementById('authError').textContent = '';
-        document.getElementById('authOverlay').classList.remove('show');
+        closeAuthModal();
+        playSnapHaptic();
         loadStatus();
         loadWatchlist();
         loadSchedule();
@@ -1333,14 +1519,28 @@
       document.querySelectorAll('.mobile-nav-btn').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-view') === name);
       });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
 
-    function showToast(msg) {
+    let toastTimer = null;
+    function showToast(msg, onUndo = null) {
       const bar = document.getElementById('toastBar');
-      bar.textContent = msg;
+      const txt = document.getElementById('toastText');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      txt.textContent = msg;
+      if (onUndo) {
+        undoBtn.style.display = 'inline-block';
+        undoBtn.onclick = () => {
+          bar.classList.remove('show');
+          clearTimeout(toastTimer);
+          onUndo();
+        };
+      } else {
+        undoBtn.style.display = 'none';
+      }
       bar.classList.add('show');
-      setTimeout(() => bar.classList.remove('show'), 3200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => bar.classList.remove('show'), onUndo ? 5000 : 3200);
     }
 
     async function loadStatus() {
@@ -1366,11 +1566,6 @@
         });
         loadFeed();
       } catch (e) {}
-    }
-
-    function syncChannel(val) {
-      document.getElementById('channelSelect').value = val;
-      loadFeed();
     }
 
     async function loadFeed() {
@@ -1427,8 +1622,7 @@
           : '<option value="">Add movies to Watchlist first</option>';
       }
       if (revSel) {
-        const combined = [...allMovies, ...watchedMovies.map(w => w.title)];
-        const unique = [...new Set(combined)];
+        const unique = [...new Set([...allMovies, ...watchedMovies.map(w => w.title)])];
         revSel.innerHTML = '<option value="">Pick a movie from Watchlist / Watched...</option>' +
           unique.map(m => `<option value="${m.replace(/"/g, '&quot;')}">${m}</option>`).join('');
       }
@@ -1441,7 +1635,7 @@
       const pct = total > 0 ? (done / total) : 0;
       const circumference = 188.5;
       document.getElementById('goalRing').setAttribute('stroke-dashoffset', (circumference * (1 - pct)).toFixed(1));
-      document.getElementById('goalTitle').textContent = done > 0 ? `${done} of ${total} watched!` : 'Ready to watch!';
+      document.getElementById('goalTitle').textContent = done > 0 ? `${done} of ${total} watched` : 'Ready to watch!';
 
       const daysDone = new Set(watchedMovies.map(w => w.weekday));
       document.querySelectorAll('#weekDots .w-dot').forEach(dot => {
@@ -1467,7 +1661,7 @@
       shelf.innerHTML = watchedMovies.slice().reverse().map(w => `
         <div class="movie-tile" onclick="reviewMovie('${w.title.replace(/'/g, "\\'")}')">
           <div class="movie-tile-left">
-            <div class="movie-badge" style="background:#dcfce7; color:#16a34a">
+            <div class="movie-badge" style="background:rgba(22,163,74,0.14); color:var(--green)">
               <jigg-icon name="star" variant="duotone" size="18"></jigg-icon>
             </div>
             <div class="movie-title-wrap">
@@ -1519,7 +1713,7 @@
     let searchTimer = null;
     function debouncedMovieSearch() {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(searchMovieInfo, 380);
+      searchTimer = setTimeout(searchMovieInfo, 320);
     }
 
     async function searchMovieInfo() {
@@ -1540,7 +1734,7 @@
           const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(m.title + ' ' + (m.year || '') + ' official trailer')}`;
           const posterHtml = m.poster
             ? `<img class="movie-poster" src="${m.poster}" alt="${m.title}" />`
-            : `<div class="movie-poster" style="display:flex;align-items:center;justify-content:center;color:var(--blue)"><jigg-icon name="camera" variant="duotone" size="26"></jigg-icon></div>`;
+            : `<div class="movie-poster" style="display:flex;align-items:center;justify-content:center;color:var(--accent)"><jigg-icon name="camera" variant="duotone" size="26"></jigg-icon></div>`;
           return `
             <div class="movie-info-card">
               ${posterHtml}
@@ -1577,13 +1771,12 @@
           const hit = (data.results || [])[0] || {};
           m = Object.assign({}, cached, hit);
         }
-        const safeTitle = (m.title || title).replace(/'/g, "\\'");
         const safeOrig = title.replace(/'/g, "\\'");
         const sug = cached.suggested_by || '';
         const trailerUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent((m.title || title) + ' ' + (m.year || '') + ' official trailer')}`;
         const posterHtml = m.poster
           ? `<img class="movie-poster" style="width:82px;height:120px" src="${m.poster}" alt="${m.title || title}" />`
-          : `<div class="movie-poster" style="width:82px;height:120px;display:flex;align-items:center;justify-content:center;color:var(--blue)"><jigg-icon name="camera" variant="duotone" size="28"></jigg-icon></div>`;
+          : `<div class="movie-poster" style="width:82px;height:120px;display:flex;align-items:center;justify-content:center;color:var(--accent)"><jigg-icon name="camera" variant="duotone" size="28"></jigg-icon></div>`;
         const runtimeTxt = m.runtime ? ` • ${m.runtime} min` : '';
         spot.innerHTML = `
           <div class="spotlight-box">
@@ -1620,11 +1813,9 @@
       ta.focus();
     }
 
-    async function sendMessage() { await sendMessageFrom('messageInput', 'channelSelect'); }
-
-    async function sendMessageFrom(inputId, selectId) {
-      const channelId = document.getElementById(selectId).value;
-      const content = document.getElementById(inputId).value.trim();
+    async function sendMessage() {
+      const channelId = document.getElementById('channelSelect').value;
+      const content = document.getElementById('messageInput').value.trim();
       if (!content) return showToast('Please enter a message first!');
       const res = await apiFetch('/api/send', {
         method: 'POST',
@@ -1633,8 +1824,9 @@
       });
       const data = await res.json();
       if (res.ok) {
-        document.getElementById(inputId).value = '';
-        showToast(`Sent to #${data.channel}!`);
+        document.getElementById('messageInput').value = '';
+        playSnapHaptic();
+        showToast(`Sent to #${data.channel}`);
         loadFeed();
       } else {
         showToast(data.error || 'Failed to send.');
@@ -1650,27 +1842,31 @@
       document.getElementById('movieSearchResults').innerHTML = '';
     }
 
-    async function addMovieTitle(title) {
-      const sync_discord = document.getElementById('syncDiscordChk').checked;
+    async function addMovieTitle(title, opts = {}) {
+      const sync_discord = opts.sync_discord ?? document.getElementById('syncDiscordChk').checked;
+      const sug = opts.suggested_by || selectedSuggester;
       const res = await apiFetch('/api/watchlist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, suggested_by: selectedSuggester, sync_discord })
+        body: JSON.stringify({ title, suggested_by: sug, sync_discord })
       });
       if (res.ok) {
+        playSnapHaptic();
         loadWatchlist();
-        showToast(`Added "${title}" (by ${selectedSuggester})!`);
+        showToast(opts.silent ? `Restored "${title}"` : `Added "${title}" (by ${sug})`);
       }
     }
 
     async function removeMovie(title) {
+      const prevSug = (movieDetails[title] || {}).suggested_by || 'Mish';
       await apiFetch('/api/watchlist', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title })
       });
+      playSnapHaptic();
       loadWatchlist();
-      showToast(`Removed "${title}"`);
+      showToast(`Removed "${title}"`, () => addMovieTitle(title, { suggested_by: prevSug, sync_discord: false, silent: true }));
     }
 
     async function markWatched(title) {
@@ -1680,16 +1876,23 @@
         body: JSON.stringify({ title })
       });
       if (res.ok) {
+        playSnapHaptic();
         loadWatchlist();
         document.getElementById('revMovie').value = title;
-        showToast(`Marked "${title}" as watched!`);
+        showToast(`Marked "${title}" as watched`);
       }
     }
 
-    let isSpinning = false;
-    let currentWheelAngle = 0;
+    // --- Interactive Spring Roulette Wheel + Swipe-to-Dismiss ---
+    const wheelState = { value: 0, velocity: 0, raf: null };
+    const sheetYState = { value: 0, velocity: 0, raf: null };
+    const modalScaleState = { value: 0.9, velocity: 0, raf: null };
+    let isWheelDragging = false;
+    let wheelDragStartAngle = 0;
+    let wheelAngleHistory = [];
+    let lastSliceIdx = -1;
     let wheelTickAudioCtx = null;
-    const WHEEL_COLORS = ['#2563eb', '#f59e0b', '#ec4899', '#10b981', '#8b5cf6', '#06b6d4', '#f97316', '#6366f1'];
+    const WHEEL_COLORS = ['#2563EB', '#E09100', '#E11D48', '#16A34A', '#7C3AED', '#0891B2', '#EA580C', '#4F46E5'];
 
     function playWheelTick(freq = 540) {
       if (!soundEnabled) return;
@@ -1699,12 +1902,12 @@
         const gain = wheelTickAudioCtx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(freq, wheelTickAudioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, wheelTickAudioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, wheelTickAudioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.035, wheelTickAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, wheelTickAudioCtx.currentTime + 0.04);
         osc.connect(gain);
         gain.connect(wheelTickAudioCtx.destination);
         osc.start();
-        osc.stop(wheelTickAudioCtx.currentTime + 0.05);
+        osc.stop(wheelTickAudioCtx.currentTime + 0.045);
       } catch (e) {}
     }
 
@@ -1712,7 +1915,7 @@
       const canvas = document.getElementById('wheelCanvas');
       if (!canvas) return;
       const dpr = window.devicePixelRatio || 1;
-      const size = 340;
+      const size = 330;
       if (canvas.width !== size * dpr) {
         canvas.width = size * dpr;
         canvas.height = size * dpr;
@@ -1723,33 +1926,29 @@
 
       const cx = size / 2;
       const cy = size / 2;
-      const outerR = 166;
-      const r = 148;
+      const outerR = 161;
+      const r = 144;
       const items = allMovies.length ? allMovies : ['No Movies'];
       const slice = (Math.PI * 2) / items.length;
 
       ctx.clearRect(0, 0, size, size);
-
-      // Cinema bezel rim
       ctx.beginPath();
       ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-      ctx.fillStyle = '#182033';
+      ctx.fillStyle = '#1D1D1F';
       ctx.fill();
 
-      // Marquee lights around rim
-      const bulbCount = 18;
+      const bulbCount = 16;
       for (let b = 0; b < bulbCount; b++) {
         const ba = (b / bulbCount) * Math.PI * 2;
-        const bx = cx + Math.cos(ba) * (outerR - 9);
-        const by = cy + Math.sin(ba) * (outerR - 9);
+        const bx = cx + Math.cos(ba) * (outerR - 8.5);
+        const by = cy + Math.sin(ba) * (outerR - 8.5);
         const lit = (b + bulbPhase) % 2 === 0;
         ctx.beginPath();
-        ctx.arc(bx, by, 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = lit ? '#fde047' : '#475569';
+        ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = lit ? '#FFD60A' : '#48484A';
         ctx.fill();
       }
 
-      // Slices
       for (let i = 0; i < items.length; i++) {
         const start = rotationRad + i * slice;
         const end = start + slice;
@@ -1759,93 +1958,223 @@
         ctx.closePath();
         ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
         ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#FFFFFF';
         ctx.stroke();
 
-        // Crisp text label
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(start + slice / 2);
         ctx.textAlign = 'right';
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = 'rgba(0,0,0,0.28)';
-        ctx.shadowBlur = 3;
-        ctx.font = '700 11.5px "Plus Jakarta Sans", sans-serif';
-        const label = items[i].length > 17 ? items[i].slice(0, 16) + '…' : items[i];
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+        const label = items[i].length > 16 ? items[i].slice(0, 15) + '…' : items[i];
         ctx.fillText(label, r - 12, 4);
         ctx.restore();
       }
       ctx.restore();
     }
 
-    function spinWheel() {
+    function checkSliceTick(angle) {
+      if (!allMovies.length) return;
+      const slice = (Math.PI * 2) / allMovies.length;
+      const norm = ((-Math.PI / 2 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const curIdx = Math.floor(norm / slice);
+      if (curIdx !== lastSliceIdx) {
+        lastSliceIdx = curIdx;
+        playWheelTick(520 + (curIdx % 3) * 40);
+        playSnapHaptic();
+        const ptr = document.getElementById('wheelPointer');
+        if (ptr) {
+          ptr.classList.add('tick');
+          setTimeout(() => ptr.classList.remove('tick'), 70);
+        }
+      }
+    }
+
+    function spinWheel(triggerEl) {
       if (!allMovies.length) return showToast('Watchlist is empty!');
-      document.getElementById('wheelModal').classList.add('show');
+      const modal = document.getElementById('wheelModal');
+      const box = document.getElementById('wheelBox');
+      if (triggerEl && triggerEl.getBoundingClientRect) {
+        const rect = triggerEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        box.style.transformOrigin = `${cx}px ${cy}px`;
+      } else {
+        box.style.transformOrigin = 'center center';
+      }
+      sheetYState.value = 0;
+      sheetYState.velocity = 0;
+      modal.classList.add('show');
+      document.getElementById('appShell').classList.add('pushed-back');
+      animateSpring(modalScaleState, 1, {
+        dampingRatio: 1.0,
+        response: 0.36,
+        onUpdate: v => {
+          box.style.transform = `translateY(${sheetYState.value}px) scale(${v})`;
+          box.style.opacity = Math.min(1, Math.max(0, (v - 0.85) / 0.15));
+        }
+      });
       startWheelSpin();
     }
 
     function closeWheelModal() {
-      document.getElementById('wheelModal').classList.remove('show');
+      if (wheelState.raf) cancelAnimationFrame(wheelState.raf);
+      const modal = document.getElementById('wheelModal');
+      const box = document.getElementById('wheelBox');
+      document.getElementById('appShell').classList.remove('pushed-back');
+      animateSpring(modalScaleState, 0.9, {
+        dampingRatio: 1.0,
+        response: 0.28,
+        onUpdate: v => {
+          box.style.transform = `translateY(${sheetYState.value}px) scale(${v})`;
+          box.style.opacity = Math.min(1, Math.max(0, (v - 0.9) / 0.1));
+        },
+        onDone: () => modal.classList.remove('show')
+      });
     }
 
-    function startWheelSpin() {
-      if (isSpinning || !allMovies.length) return;
-      isSpinning = true;
-      document.getElementById('respinBtn').disabled = true;
+    function spinToAngle(targetAngle, initialVel = 0) {
+      if (!allMovies.length) return;
       document.getElementById('wheelResult').classList.remove('show');
       document.getElementById('wheelStatus').textContent = 'Spinning the wheel...';
 
+      if (prefersReducedMotion()) {
+        wheelState.value = targetAngle;
+        drawWheel(targetAngle, 0);
+        const slice = (Math.PI * 2) / allMovies.length;
+        const norm = ((-Math.PI / 2 - targetAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        finishWheelSpin(allMovies[Math.floor(norm / slice)]);
+        return;
+      }
+
+      wheelState.velocity = initialVel;
+      let tickCounter = 0;
+      animateSpring(wheelState, targetAngle, {
+        dampingRatio: 0.92,
+        response: 2.2,
+        onUpdate: angle => {
+          tickCounter++;
+          checkSliceTick(angle);
+          drawWheel(angle, Math.floor(tickCounter / 8));
+        },
+        onDone: () => {
+          playWheelTick(880);
+          const slice = (Math.PI * 2) / allMovies.length;
+          const norm = ((-Math.PI / 2 - wheelState.value) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          finishWheelSpin(allMovies[Math.floor(norm / slice)]);
+        }
+      });
+    }
+
+    function startWheelSpin() {
+      if (!allMovies.length) return;
       const items = allMovies;
       const winnerIdx = Math.floor(Math.random() * items.length);
-      const chosen = items[winnerIdx];
       const slice = (Math.PI * 2) / items.length;
-
       const targetBase = -Math.PI / 2 - (winnerIdx + 0.5) * slice;
       const extraSpins = (5 + Math.floor(Math.random() * 3)) * Math.PI * 2;
       const jitter = (Math.random() - 0.5) * slice * 0.5;
-      const startAngle = currentWheelAngle;
-      const finalAngle = startAngle + extraSpins + ((targetBase - startAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) + jitter;
-
-      const duration = 4000;
-      const startTime = performance.now();
-      let lastSliceIndex = -1;
-      const ptr = document.getElementById('wheelPointer');
-
-      function animate(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 4);
-        currentWheelAngle = startAngle + (finalAngle - startAngle) * eased;
-
-        const norm = ((-Math.PI / 2 - currentWheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-        const curIdx = Math.floor(norm / slice);
-        if (curIdx !== lastSliceIndex) {
-          lastSliceIndex = curIdx;
-          playWheelTick(520 + (curIdx % 3) * 45);
-          if (ptr) {
-            ptr.classList.add('tick');
-            setTimeout(() => ptr.classList.remove('tick'), 75);
-          }
-        }
-
-        const bulbPhase = Math.floor(elapsed / 140);
-        drawWheel(currentWheelAngle, bulbPhase);
-
-        if (t < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          isSpinning = false;
-          document.getElementById('respinBtn').disabled = false;
-          playWheelTick(880);
-          finishWheelSpin(chosen);
-        }
-      }
-      requestAnimationFrame(animate);
+      const delta = ((targetBase - wheelState.value) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const finalAngle = wheelState.value + extraSpins + delta + jitter;
+      spinToAngle(finalAngle, wheelState.velocity || 18);
     }
 
+    // Direct 1:1 Pointer Drag & Flick on Wheel Canvas
+    (function setupWheelGestures() {
+      const canvas = document.getElementById('wheelCanvas');
+      const getAngle = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return Math.atan2(e.clientY - (rect.top + rect.height / 2), e.clientX - (rect.left + rect.width / 2));
+      };
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!allMovies.length) return;
+        if (wheelState.raf) cancelAnimationFrame(wheelState.raf);
+        canvas.setPointerCapture(e.pointerId);
+        isWheelDragging = true;
+        wheelDragStartAngle = getAngle(e) - wheelState.value;
+        wheelAngleHistory = [{ a: wheelState.value, t: performance.now() }];
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isWheelDragging) return;
+        const nextAngle = getAngle(e) - wheelDragStartAngle;
+        wheelState.value = nextAngle;
+        checkSliceTick(nextAngle);
+        drawWheel(nextAngle, 0);
+        const now = performance.now();
+        wheelAngleHistory.push({ a: nextAngle, t: now });
+        if (wheelAngleHistory.length > 6) wheelAngleHistory.shift();
+      });
+      const releaseWheel = () => {
+        if (!isWheelDragging) return;
+        isWheelDragging = false;
+        let vel = 0;
+        if (wheelAngleHistory.length >= 2) {
+          const first = wheelAngleHistory[0];
+          const last = wheelAngleHistory[wheelAngleHistory.length - 1];
+          const dt = (last.t - first.t) / 1000;
+          if (dt > 0.005) vel = (last.a - first.a) / dt;
+        }
+        if (Math.abs(vel) > 1.8) {
+          const projected = wheelState.value + project(vel * 180, 0.996) * (Math.PI / 180);
+          spinToAngle(projected, vel);
+        }
+      };
+      canvas.addEventListener('pointerup', releaseWheel);
+      canvas.addEventListener('pointercancel', releaseWheel);
+    })();
+
+    // Swipe-to-dismiss with rubber-banding on Wheel Modal
+    (function setupModalSwipe() {
+      const handle = document.getElementById('wheelHeader');
+      const box = document.getElementById('wheelBox');
+      let dragging = false;
+      let startY = 0;
+      let yHistory = [];
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        handle.setPointerCapture(e.pointerId);
+        if (sheetYState.raf) cancelAnimationFrame(sheetYState.raf);
+        dragging = true;
+        startY = e.clientY - sheetYState.value;
+        yHistory = [{ y: sheetYState.value, t: performance.now() }];
+      });
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const raw = e.clientY - startY;
+        sheetYState.value = raw < 0 ? -rubberband(-raw, 180) : raw;
+        box.style.transform = `translateY(${sheetYState.value}px) scale(${modalScaleState.value})`;
+        yHistory.push({ y: sheetYState.value, t: performance.now() });
+        if (yHistory.length > 5) yHistory.shift();
+      });
+      const releaseSheet = () => {
+        if (!dragging) return;
+        dragging = false;
+        let vel = 0;
+        if (yHistory.length >= 2) {
+          const dt = (yHistory[yHistory.length - 1].t - yHistory[0].t) / 1000;
+          if (dt > 0.005) vel = (yHistory[yHistory.length - 1].y - yHistory[0].y) / dt;
+        }
+        const projected = sheetYState.value + project(vel, 0.996);
+        if (projected > 110) {
+          closeWheelModal();
+        } else {
+          sheetYState.velocity = vel;
+          animateSpring(sheetYState, 0, {
+            dampingRatio: 0.85,
+            response: 0.32,
+            onUpdate: y => { box.style.transform = `translateY(${y}px) scale(${modalScaleState.value})`; }
+          });
+        }
+      };
+      handle.addEventListener('pointerup', releaseSheet);
+      handle.addEventListener('pointercancel', releaseSheet);
+    })();
+
     async function finishWheelSpin(chosen) {
-      document.getElementById('wheelStatus').textContent = 'Winner picked & announced in Discord!';
+      document.getElementById('wheelStatus').textContent = 'Winner picked & announced in Discord.';
       const info = movieDetails[chosen] || {};
       const safeChosen = chosen.replace(/'/g, "\\'");
       const poster = info.poster
@@ -1855,8 +2184,8 @@
       resBox.innerHTML = `
         ${poster}
         <div style="min-width:0; flex:1">
-          <div style="font-weight:800; font-size:1rem; color:var(--text-main)">🏆 ${chosen}</div>
-          <div style="font-size:0.78rem; color:var(--blue); font-weight:600; margin:2px 0">
+          <div style="font-weight:700; font-size:0.98rem; color:var(--text-main)">🏆 ${chosen}</div>
+          <div style="font-size:0.78rem; color:var(--accent); font-weight:600; margin:2px 0">
             ${info.year || ''} ${info.imdb_score ? '• ⭐ ' + info.imdb_score + ' IMDb' : ''}
           </div>
           ${info.description ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:8px">${info.description.slice(0, 115)}${info.description.length > 115 ? '…' : ''}</div>` : ''}
@@ -1874,16 +2203,9 @@
         body: JSON.stringify({ channel_id: channelId, picked: chosen })
       });
       if (res.ok) {
-        showToast(`Picked: ${chosen}!`);
+        showToast(`Picked: ${chosen}`);
         loadFeed();
       }
-    }
-
-    function quickNowShowing() {
-      const title = prompt("Which movie is starting now in Screen 1?", allMovies[0] || "");
-      if (title === null) return;
-      document.getElementById('nowShowingInput').value = title;
-      sendPreset('now_showing');
     }
 
     async function sendPreset(type, minutes = 5) {
@@ -1896,6 +2218,7 @@
       const data = await res.json();
       if (res.ok) {
         if (data.ends_at) intermissionEndsAt = data.ends_at;
+        playSnapHaptic();
         showToast(data.msg);
         loadFeed();
       } else {
@@ -1921,7 +2244,8 @@
         document.getElementById('revRating').value = '';
         document.getElementById('revScene').value = '';
         document.getElementById('revNotes').value = '';
-        showToast(`Review posted to #${data.channel}!`);
+        playSnapHaptic();
+        showToast(`Review posted to #${data.channel}`);
       } else {
         showToast(data.error || 'Failed to post review.');
       }
@@ -1993,7 +2317,7 @@
     function renderScheduleList() {
       const box = document.getElementById('schedList');
       if (!scheduleItems.length) {
-        box.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted)">No movies scheduled yet. Pick a date on the calendar above!</div>';
+        box.innerHTML = '<div style="font-size:0.84rem; color:var(--text-muted)">No movies scheduled yet. Pick a date on the calendar above.</div>';
         return;
       }
       box.innerHTML = scheduleItems.map(s => {
@@ -2033,7 +2357,8 @@
       });
       if (res.ok) {
         document.getElementById('schedNotes').value = '';
-        showToast(`Scheduled "${movie}" for ${date}!`);
+        playSnapHaptic();
+        showToast(`Scheduled "${movie}" for ${date}`);
         loadSchedule();
         loadFeed();
       } else {
@@ -2042,14 +2367,24 @@
     }
 
     async function deleteSchedule(id) {
+      const removed = scheduleItems.find(x => x.id === id);
       const res = await apiFetch('/api/schedule', {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id })
       });
       if (res.ok) {
-        showToast('Removed scheduled screening.');
+        playSnapHaptic();
         loadSchedule();
+        showToast('Removed scheduled screening', removed ? async () => {
+          await apiFetch('/api/schedule', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ movie: removed.movie, date: removed.date, time: removed.time, notes: removed.notes, post_discord: false })
+          });
+          loadSchedule();
+          showToast(`Restored "${removed.movie}"`);
+        } : null);
       }
     }
 
@@ -2069,6 +2404,7 @@
 
     setInterval(loadFeed, 5000);
 
+    initTheme();
     updateGreeting();
     checkAuthAndInit();
   </script>
